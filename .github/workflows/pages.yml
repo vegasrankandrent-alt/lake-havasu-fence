@@ -1,0 +1,47 @@
+name: Deploy site to GitHub Pages (backup for bare domain)
+
+# Manual only until the real domain is set. Once DOMAIN is filled in below and in
+# site/build.py + site/content.py, add a push trigger:  push: { branches: [main] }
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  DOMAIN: example.com   # PLACEHOLDER: bare domain, no www
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Build site
+        run: |
+          python3 site/build.py --prod
+          # Backup copy on GitHub serves the bare domain and forwards visitors to www (main site is on Cloudflare Pages)
+          echo "$DOMAIN" > site/docs/CNAME
+          python3 - <<'PY'
+          import os, pathlib
+          d = os.environ["DOMAIN"]
+          tag = f"<script>if(location.hostname==='{d}')location.replace('https://www.{d}'+location.pathname+location.search+location.hash)</script>"
+          for p in pathlib.Path('site/docs').rglob('*.html'):
+              s = p.read_text(encoding='utf-8')
+              if tag not in s:
+                  p.write_text(s.replace('<head>', '<head>' + tag, 1), encoding='utf-8')
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/docs
+      - id: deployment
+        uses: actions/deploy-pages@v4
