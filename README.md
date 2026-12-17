@@ -7,11 +7,11 @@ Static, SEO-ready rank-and-rent site for fence installation, block walls and gat
 - `--prod` refuses to build while the phone, email, form key or domain are still placeholders.
 
 ## Before going live
-1. **Phone:** set `PHONE` / `PHONE_TEL` in `site/content.py` to the call-tracking number.
+1. **Phone:** currently (555) 555-5555. Set `PHONE` / `PHONE_TEL` in `site/content.py` to the call-tracking number.
 2. **Email + form:** set `EMAIL`, and `FORM_KEY` to the Web3Forms access key for that inbox.
 3. **Domain:** set `PROD_URL` in `site/build.py`, `CANONICAL` / `REDIRECT_HOSTS` in `functions/_middleware.js`, and `DOMAIN` in `.github/workflows/pages.yml`.
 4. **ROC license:** Arizona generally requires a contractor's ROC license number on its advertising. Once a licensed renter is in place, set `ROC_LICENSE` (e.g. `"ROC 123456"`) and it shows in the footer. Confirm the current rules with the Arizona Registrar of Contractors (roc.az.gov).
-5. **Photos:** pages use drawn SVG illustrations from `build.py`. Swap in real job photos from the renter when you have them.
+5. **Photos:** pages use free Pexels photos (IDs in `IMG` in `site/content.py`). Swap in real job photos from the renter when you have them.
 6. **Cloudflare build command:** switch from `python3 site/build.py` to `python3 site/build.py --prod`.
 
 ## Hosting
@@ -19,6 +19,6 @@ Static, SEO-ready rank-and-rent site for fence installation, block walls and gat
 - **GitHub Pages** (backup, bare domain): `.github/workflows/pages.yml`, manual until the domain is set.
 
 ## Pages
-Home (fence installation), 7 service pages (fence installation, block walls, wrought iron, gates, pool fencing, vinyl, repair), 3 area pages (Desert Hills, Parker, Golden Shores), about, contact, legal pages, thank-you, 404, sitemap and robots.
+Home (fence installation), blog (3 posts, edit `BLOG` in `site/content.py`), 7 service pages (fence installation, block walls, wrought iron, gates, pool fencing, vinyl, repair), 3 area pages (Desert Hills, Parker, Golden Shores), about, contact, legal pages, thank-you, 404, sitemap and robots.
 
 There's no street address, map embed or reviews: it's a service-area site. Add a GBP and real reviews once a renter is in place.

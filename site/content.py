@@ -12,8 +12,8 @@ BRAND = "Lake Havasu Fence & Wall"
 LOGO_MARK = "LH"
 LOGO_A, LOGO_B = "Lake Havasu", "Fence & Wall"
 TRADE = "fence and block wall"          # used in running text: "your local {TRADE} company"
-PHONE = "(928) 555-0100"                # PLACEHOLDER
-PHONE_TEL = "+19285550100"              # PLACEHOLDER
+PHONE = "(555) 555-5555"                # PLACEHOLDER
+PHONE_TEL = "+15555555555"              # PLACEHOLDER
 EMAIL = "info@example.com"              # PLACEHOLDER
 FORM_KEY = "YOUR-WEB3FORMS-ACCESS-KEY"  # PLACEHOLDER
 ROC_LICENSE = ""                        # e.g. "ROC 123456" once a licensed renter is in place
@@ -25,16 +25,20 @@ GEO = (34.4839, -114.3225)
 REGION = "the Lake Havasu area and western Mohave County"
 COUNTY = "Mohave County"
 
-# Illustrations are drawn in build.py (no stock photos). Swap in real job photos later.
-ART = {
-    "hero": "Block wall and wrought iron gate in a desert backyard",
-    "fence": "New fence along a backyard property line",
-    "wall": "Stucco-capped block wall",
-    "iron": "Wrought iron fence with decorative pickets",
-    "gate": "Double wrought iron driveway gate",
-    "pool": "Pool barrier fence around a backyard pool",
-    "vinyl": "White vinyl privacy fence",
-    "repair": "Fence being repaired with a new post",
+# Pexels photo IDs (free to use, hotlinked from images.pexels.com). Swap in real job photos later.
+IMG = {
+    "hero": (8527366, "Lake and desert mountains under a blue sky"),
+    "fence": (11903184, "Backyard with a wooden privacy fence along the property line"),
+    "install": (36617431, "Workers setting a new fence post"),
+    "wall": (11341077, "Gray concrete block wall"),
+    "iron": (14747824, "Black wrought iron fence with spear-top pickets"),
+    "gate": (10643339, "Wrought iron driveway gate"),
+    "pool": (19130824, "Metal pool fence beside a swimming pool"),
+    "vinyl": (9735388, "White fence in a sunny backyard"),
+    "repair": (8447789, "Carpenter repairing a wooden fence with a hammer"),
+    "parker": (19728568, "Colorado River and mountains near Parker, Arizona"),
+    "river": (33677696, "Red rock cliffs along the Colorado River"),
+    "desert": (11757129, "Desert homes with mountains in the background"),
 }
 
 SERVICES = [
@@ -45,7 +49,7 @@ SERVICES = [
         "kw": "fence installation in Lake Havasu City, AZ",
         "title": "Fence Installation Lake Havasu City AZ | Free Estimates",
         "meta": "Need a new fence in Lake Havasu City? Block, wrought iron, vinyl and wood fences installed for desert heat and wind. Call {PHONE} for a free estimate.",
-        "art": "fence",
+        "art": "install",
         "intro": [
             "A good fence gives you privacy, keeps pets and kids in, and makes a lot look finished. We install fences for homes, rentals and vacation properties across Lake Havasu City, from short side-yard runs to full perimeter fences on larger lots.",
             "Lake Havasu summers regularly top 110°F, and the sun is hard on materials that hold up fine elsewhere. We'll walk you through what lasts here, including block, wrought iron, vinyl and wood, so you get a fence that still looks good years from now.",
@@ -185,21 +189,111 @@ CITIES = [
         "slug": "desert-hills-az", "name": "Desert Hills", "zips": "86406", "dir": "just south of Lake Havasu City along Highway 95",
         "roads": "Highway 95 and the roads off Desert Hills Dr",
         "spots": "the larger lots and custom homes south of town",
-        "art": "wall",
+        "art": "desert",
         "local": "Desert Hills properties tend to be larger, with more open desert around them. Perimeter block walls, RV gates and wrought iron view fencing are common projects here.",
     },
     {
         "slug": "parker-az", "name": "Parker", "zips": "85344", "dir": "south of Lake Havasu City along Highway 95 and the Colorado River",
         "roads": "Highway 95 and the Parker Strip",
         "spots": "homes in town and riverfront properties along the Parker Strip",
-        "art": "iron",
+        "art": "parker",
         "local": "Riverfront homes along the Parker Strip often want security without blocking the river view, which makes wrought iron and block-and-iron view walls a popular choice. In town, privacy fences and gate repairs are common calls.",
     },
     {
         "slug": "golden-shores-az", "name": "Golden Shores", "zips": "86436", "dir": "north of Lake Havasu City near Topock and I-40",
         "roads": "Highway 95, I-40 and the Oatman Topock Hwy",
         "spots": "homes in Golden Shores and Topock near the Colorado River",
-        "art": "gate",
+        "art": "river",
         "local": "Many homes in Golden Shores and Topock have room for boats and RVs, so wide gates and perimeter fencing are frequent requests, along with storm damage repairs after monsoon season.",
+    },
+]
+
+# Blog posts. Each post: slug, title (H1), seo (title tag), meta, date (ISO), img (IMG key), summary, sections [(h2, [paragraphs])], links [(service slug, anchor)].
+BLOG = [
+    {
+        "slug": "best-fence-material-lake-havasu",
+        "title": "Block Wall, Wrought Iron or Vinyl: Which Fence Lasts in Lake Havasu?",
+        "seo": "Best Fence Material for Lake Havasu Heat | Block, Iron or Vinyl",
+        "meta": "Block walls, wrought iron, vinyl and wood compared for Lake Havasu sun, heat and monsoon wind, so you can pick a fence that lasts.",
+        "date": "2026-12-17",
+        "img": "wall",
+        "summary": "How the most common fence materials hold up to Lake Havasu sun, heat and wind, and where each one makes sense.",
+        "sections": [
+            ("Why material matters more here", [
+                "Lake Havasu City gets some of the hottest summers in the country, with strong sun nearly year-round and monsoon wind in late summer. A fence that lasts 20 years in a mild climate can fade, warp or crack much sooner here, so the material you choose has a big effect on how long your fence looks good.",
+            ]),
+            ("Block walls", [
+                "Block walls are the most common backyard fence in Arizona. Concrete block doesn't rot, warp or fade, it blocks wind and dust, and it gives you full privacy. With stucco and paint, a block wall can match your house.",
+                "The trade-off is cost and time. Block walls usually cost more per foot than vinyl or wood and take longer to build, because they need a proper footing and rebar.",
+            ]),
+            ("Wrought iron and steel", [
+                "Iron fencing keeps the view open, which matters a lot in a lake and mountain town. It's very strong and, in our dry climate, rusts much more slowly than in humid places. Sprinklers and pool water are the main things to watch.",
+                "Iron gives you security but not privacy. Many homeowners combine it with block, using a block base with iron on top, or block on the sides with an iron view section facing the lake or desert.",
+            ]),
+            ("Vinyl", [
+                "Vinyl is low maintenance: no painting, no rot, and a quick rinse keeps it clean. The key in Lake Havasu is to use vinyl rated for high UV. Cheaper vinyl can yellow or turn brittle in strong sun. Lighter colors also stay cooler and hold up better.",
+            ]),
+            ("Wood", [
+                "Wood is the lowest upfront cost and looks warm and natural, but the desert is hard on it. Expect to seal or stain it regularly, and expect boards to dry out and gap over time. It can still be a good choice for short runs or a budget project.",
+            ]),
+            ("The short version", [
+                "For a fence that lasts for decades with almost no upkeep, choose block. For security with a view, choose iron or block and iron. For a lower-cost, low-maintenance privacy fence, choose UV-rated vinyl. If you're not sure, we can price two options side by side at your free estimate.",
+            ]),
+        ],
+        "links": [("block-walls", "block walls"), ("wrought-iron-fencing", "wrought iron fencing"), ("vinyl-fencing", "vinyl fencing")],
+    },
+    {
+        "slug": "rv-gate-size-guide",
+        "title": "How Wide Should an RV Gate Be? A Guide for Lake Havasu Homeowners",
+        "seo": "How Wide Should an RV Gate Be? | Lake Havasu RV Gate Guide",
+        "meta": "Planning an RV or boat gate in Lake Havasu City? How to size the opening, pick a gate style and avoid the most common RV gate mistakes.",
+        "date": "2026-12-17",
+        "img": "gate",
+        "summary": "How to size an RV or boat gate, the gate styles that work best, and the mistakes to avoid.",
+        "sections": [
+            ("Start with your rig and your turn", [
+                "Lake Havasu is a boat and RV town, and a side-yard gate is often the only way to park them at home. The width you need depends on two things: how wide your RV or trailer is, and how sharp the turn is from the street or driveway into the gate.",
+                "A straight pull-in needs much less room than a tight turn. If you have to swing in from a narrow street or around a mailbox or tree, plan for a wider opening than the vehicle itself, because the corners of a long trailer cut inside the turn.",
+            ]),
+            ("Measure before you build", [
+                "Measure the widest point of your RV or trailer, including mirrors and fenders. Then walk the path from the street to the gate and look for anything that narrows it: curbs, landscaping, utility boxes or the corner of the house. Leave room to spare so you're not backing in an inch at a time.",
+                "Also check height if the gate has an arch or anything overhead, and check the ground. A side yard that slopes or has loose gravel may need some grading or a concrete or paver pad.",
+            ]),
+            ("Gate styles", [
+                "Double swing gates are the most common choice. Each side is shorter and lighter than one big gate, so the posts and hinges carry less weight. You need clear space for the gates to swing open.",
+                "Rolling or cantilever gates slide along the wall instead of swinging, which helps when there's no room to swing or the driveway slopes. They cost more but are easier to open on a windy day.",
+            ]),
+            ("Common mistakes", [
+                "The biggest mistakes are an opening that's just barely wide enough, posts that aren't set deep enough for the gate's weight, and light hinges that let the gate sag within a year. A heavy gate needs heavy posts and hardware.",
+                "If you're adding a gate to an existing block wall, the opening needs proper end columns so the wall stays strong where it's cut.",
+            ]),
+        ],
+        "links": [("gates", "RV and driveway gates"), ("block-walls", "block wall gate openings")],
+    },
+    {
+        "slug": "monsoon-fence-checklist",
+        "title": "Monsoon Fence Checklist: Get Your Fence Ready for Storm Season",
+        "seo": "Monsoon Fence Checklist | Prep Your Fence for Storm Season",
+        "meta": "A simple pre-monsoon checklist for Lake Havasu fences, walls and gates, plus what to do if your fence is damaged in a storm.",
+        "date": "2026-12-17",
+        "img": "repair",
+        "summary": "What to check on your fence, wall and gates before storm season, and what to do after a storm.",
+        "sections": [
+            ("Why monsoon season is hard on fences", [
+                "Arizona's monsoon season brings sudden wind, dust and heavy rain, usually from mid-summer into early fall. A fence acts like a sail in strong wind, and any weak post, loose panel or worn hinge is where it fails first.",
+            ]),
+            ("Before the storms: a quick walk-around", [
+                "Push gently on each post. Any post that moves, rocks or has cracked concrete at the base is the most likely to fail.",
+                "Look for loose or missing boards, pickets or panels, and for screws and brackets that have backed out.",
+                "Check gates. A gate that sags, drags or doesn't latch can be torn off its hinges by wind. Make sure latches close firmly.",
+                "On block walls, look for cracks that are getting wider, leaning sections and stucco pulling away. Make sure drainage weep holes aren't blocked so rain can drain through the wall.",
+                "Trim trees and large shrubs near the fence, and move anything that could blow into it.",
+            ]),
+            ("After a storm", [
+                "If a fence or wall is down or leaning, keep kids and pets away from it until it's secured. A pool fence that's damaged needs attention right away, because it's the barrier that keeps young children from the water.",
+                "Take photos of the damage before anything is moved, which helps with insurance. Then get it inspected. Often only a few posts or panels need replacing, but a leaning block wall may need a section rebuilt.",
+            ]),
+        ],
+        "links": [("fence-repair", "fence and wall repair"), ("pool-fencing", "pool fencing")],
     },
 ]

@@ -42,81 +42,16 @@ def tel_link(cls="", label=None):
 ROC_LINE = f" &middot; {esc(ROC_LICENSE)}" if ROC_LICENSE else ""
 
 
-# ---------------------------------------------------------------- illustrations
-# Simple flat SVG scenes (desert sky, mountains, ground) with a fence or wall in front.
-
-def _iron(x0, x1, y_top, y_bot, step=16, color="#1d2430"):
-    out = [f'<rect x="{x0}" y="{y_top+10}" width="{x1-x0}" height="5" fill="{color}"/>',
-           f'<rect x="{x0}" y="{y_bot-22}" width="{x1-x0}" height="5" fill="{color}"/>']
-    x = x0 + 6
-    while x < x1:
-        out.append(f'<rect x="{x}" y="{y_top}" width="4" height="{y_bot-y_top}" fill="{color}"/>'
-                   f'<path d="M{x-3} {y_top} L{x+2} {y_top-9} L{x+7} {y_top} Z" fill="{color}"/>')
-        x += step
-    return "".join(out)
+def px(key, w=1200):
+    pid = IMG[key][0]
+    return f"https://images.pexels.com/photos/{pid}/pexels-photo-{pid}.jpeg?auto=compress&cs=tinysrgb&w={w}"
 
 
-def _block(x0, x1, y_top, y_bot, color="#d9b98f", line="#c09d72", cap="#b88d5f"):
-    out = [f'<rect x="{x0}" y="{y_top}" width="{x1-x0}" height="{y_bot-y_top}" fill="{color}"/>']
-    row, y = 0, y_top + 14
-    while y < y_bot:
-        out.append(f'<line x1="{x0}" y1="{y}" x2="{x1}" y2="{y}" stroke="{line}" stroke-width="2"/>')
-        off = 0 if row % 2 else 30
-        for x in range(x0 + off, x1, 60):
-            out.append(f'<line x1="{x}" y1="{y-14}" x2="{x}" y2="{y}" stroke="{line}" stroke-width="2"/>')
-        y += 14; row += 1
-    out.append(f'<rect x="{x0-4}" y="{y_top-8}" width="{x1-x0+8}" height="10" rx="2" fill="{cap}"/>')
-    return "".join(out)
-
-
-def art_svg(kind):
-    sky = '<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6a65a"/><stop offset=".55" stop-color="#fbd7a3"/><stop offset="1" stop-color="#fdebd0"/></linearGradient></defs>'
-    base = (f'{sky}<rect width="600" height="400" fill="url(#sky)"/>'
-            '<circle cx="470" cy="110" r="42" fill="#fff3d6" opacity=".9"/>'
-            '<path d="M0 250 L70 190 L130 225 L210 150 L300 220 L360 180 L440 230 L520 170 L600 215 L600 400 L0 400Z" fill="#b5674a" opacity=".55"/>'
-            '<path d="M0 270 L90 230 L170 260 L260 215 L350 255 L450 225 L600 260 L600 400 L0 400Z" fill="#8e4f3b" opacity=".55"/>'
-            '<rect y="300" width="600" height="100" fill="#e2c49b"/>')
-    k = kind
-    if k == "hero":
-        fg = (_block(0, 600, 215, 320) + _iron(250, 350, 160, 320, step=14)
-              + '<rect x="238" y="200" width="14" height="120" fill="#b88d5f"/><rect x="348" y="200" width="14" height="120" fill="#b88d5f"/>'
-              + '<rect x="250" y="215" width="100" height="105" fill="url(#sky)"/>' + _iron(252, 348, 175, 320, step=14))
-    elif k == "wall":
-        fg = _block(40, 560, 190, 320) + '<rect x="36" y="175" width="40" height="145" fill="#c9a679"/><rect x="524" y="175" width="40" height="145" fill="#c9a679"/>'
-    elif k == "iron":
-        fg = _block(20, 580, 270, 320) + _iron(20, 580, 170, 272, step=18)
-    elif k == "gate":
-        fg = (_block(0, 180, 210, 320) + _block(420, 600, 210, 320)
-              + '<rect x="168" y="190" width="22" height="130" fill="#b88d5f"/><rect x="410" y="190" width="22" height="130" fill="#b88d5f"/>'
-              + _iron(192, 298, 200, 318, step=13) + _iron(302, 408, 200, 318, step=13)
-              + '<path d="M192 225 Q245 190 298 225 M302 225 Q355 190 408 225" stroke="#1d2430" stroke-width="5" fill="none"/>')
-    elif k == "pool":
-        fg = ('<rect x="80" y="315" width="440" height="60" rx="8" fill="#3fa7d6"/><rect x="95" y="325" width="410" height="12" rx="6" fill="#7fd0ef"/>'
-              + _iron(0, 600, 230, 318, step=14, color="#2a3240"))
-    elif k == "vinyl":
-        fg = "".join(f'<rect x="{x}" y="185" width="56" height="135" fill="#fbfbf7" stroke="#d8d6cc" stroke-width="2"/>' for x in range(10, 590, 58))
-        fg += "".join(f'<rect x="{x-4}" y="175" width="10" height="145" fill="#f1f0ea"/><rect x="{x-6}" y="170" width="14" height="8" fill="#e6e4dc"/>' for x in range(10, 600, 116))
-    elif k == "repair":
-        boards = "".join(f'<rect x="{x}" y="190" width="26" height="130" fill="{"#b07a4a" if (x//28)%3 else "#c48b57"}"/>' for x in range(20, 330, 28))
-        fg = (boards + '<g transform="rotate(14 450 320)">' + "".join(f'<rect x="{x}" y="200" width="26" height="125" fill="#a06d40"/>' for x in range(360, 560, 28)) + "</g>"
-              + '<rect x="330" y="180" width="18" height="140" fill="#7a5230"/><rect x="300" y="300" width="80" height="20" fill="#9a9a96"/>')
-    else:  # fence
-        boards = "".join(f'<rect x="{x}" y="200" width="26" height="120" rx="2" fill="{"#c48b57" if (x//28)%2 else "#b9804e"}"/>' for x in range(0, 600, 28))
-        fg = boards + '<rect y="225" width="600" height="8" fill="#8f5e34"/><rect y="285" width="600" height="8" fill="#8f5e34"/>'
-    return f'<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">{base}{fg}</svg>'
-
-
-def write_art():
-    d = os.path.join(OUT, "assets", "img")
-    os.makedirs(d, exist_ok=True)
-    for k in ART:
-        with open(os.path.join(d, f"{k}.svg"), "w") as f:
-            f.write(art_svg(k))
-
-
-def img(r, key, cls="", eager=False):
+def img(r, key, cls="", eager=False, sizes="(max-width: 800px) 100vw, 50vw"):
+    alt = IMG[key][1]
     load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
-    return f'<img class="{cls}" src="{r}assets/img/{key}.svg" width="600" height="400" alt="{esc(ART[key])}" {load}>'
+    return (f'<img class="{cls}" src="{px(key, 1200)}" srcset="{px(key, 600)} 600w, {px(key, 1200)} 1200w, {px(key, 1800)} 1800w" '
+            f'sizes="{sizes}" width="1200" height="800" alt="{esc(alt)}" {load}>')
 
 
 # ---------------------------------------------------------------- layout
@@ -134,6 +69,7 @@ def nav(r):
         <li><a href="{r}">Home</a></li>
         <li class="has-sub"><a href="{r}services/">Services</a><ul class="sub">{svc}</ul></li>
         <li class="has-sub"><a href="{r}service-areas/">Areas We Serve</a><ul class="sub">{loc}</ul></li>
+        <li><a href="{r}blog/">Blog</a></li>
         <li><a href="{r}about/">About</a></li>
         <li><a href="{r}contact/">Contact</a></li>
       </ul>
@@ -162,7 +98,7 @@ def footer(r):
     </div>
     <div><p class="footer-h">Services</p><ul>{svc}</ul></div>
     <div><p class="footer-h">Areas We Serve</p><ul><li><a href="{r}">Fencing in {CITY}</a></li>{loc}</ul></div>
-    <div><p class="footer-h">Company</p><ul><li><a href="{r}about/">About Us</a></li><li><a href="{r}contact/">Contact Us</a></li><li><a href="{r}services/">All Services</a></li><li><a href="{r}service-areas/">All Areas We Serve</a></li></ul></div>
+    <div><p class="footer-h">Company</p><ul><li><a href="{r}about/">About Us</a></li><li><a href="{r}blog/">Blog</a></li><li><a href="{r}contact/">Contact Us</a></li><li><a href="{r}services/">All Services</a></li><li><a href="{r}service-areas/">All Areas We Serve</a></li></ul></div>
   </div>
   <div class="wrap footer-bottom"><p>&copy; {date.today().year} {esc(BRAND)} &middot; Fence and block wall service in {CITY}, {STATE}{ROC_LINE}. All rights reserved.</p><p class="footer-legal"><a href="{r}privacy-policy/">Privacy Policy</a> &middot; <a href="{r}terms-and-conditions/">Terms &amp; Conditions</a> &middot; <a href="{r}cookie-policy/">Cookie Policy</a> &middot; <a href="{r}disclaimer/">Disclaimer</a></p></div>
 </footer>
@@ -179,7 +115,7 @@ def business_schema():
         "name": BRAND,
         "url": f"{SITE_URL}/",
         "telephone": PHONE,
-        "image": f"{SITE_URL}/assets/img/hero.svg",
+        "image": px("hero", 1200),
         "priceRange": "$$",
         "address": {"@type": "PostalAddress", "addressLocality": CITY, "addressRegion": STATE, "addressCountry": "US"},
         "geo": {"@type": "GeoCoordinates", "latitude": GEO[0], "longitude": GEO[1]},
@@ -240,10 +176,11 @@ def page(path, title, meta, body, schemas, og_img="hero", priority="0.8"):
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(meta)}">
 <meta property="og:url" content="{canonical}">
-<meta property="og:image" content="{SITE_URL}/assets/img/{og_img}.svg">
+<meta property="og:image" content="{px(og_img, 1200)}">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2b1d16">
+<link rel="preconnect" href="https://images.pexels.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Archivo+Narrow:wght@600;700&display=swap" rel="stylesheet">
@@ -345,7 +282,7 @@ def build_home():
     def body(r):
         return f"""
 <section class="hero">
-  {img(r, "hero", "hero-img", eager=True)}
+  {img(r, "hero", "hero-img", eager=True, sizes="100vw")}
   <div class="hero-overlay"></div>
   <div class="wrap hero-content hero-grid">
     <div>
@@ -544,6 +481,65 @@ def build_city(c):
     page(f'service-areas/{c["slug"]}/', f"Fence Installation {n} AZ | Block Walls & Gates",
          f"Need a fence or block wall in {n}, AZ? Wrought iron, vinyl, pool fencing and RV gates. Serving {c['zips']}. Call {PHONE}.",
          body, [schema, faq_schema(faqs), breadcrumb_schema(crumbs)], og_img=c["art"], priority="0.8")
+
+
+def fmt_date(iso):
+    y, m, d = map(int, iso.split("-"))
+    return date(y, m, d).strftime("%B %-d, %Y")
+
+
+def blog_cards(r, exclude=None):
+    out = []
+    for p in BLOG:
+        if p["slug"] == exclude:
+            continue
+        out.append(f'<a class="card post-card" href="{r}blog/{p["slug"]}/">{img(r, p["img"], "post-thumb")}<h3>{esc(p["title"])}</h3><p>{esc(p["summary"])}</p><span class="more">Read more &rarr;</span></a>')
+    return f'<div class="cards three">{"".join(out)}</div>'
+
+
+def build_blog_hub():
+    crumbs = [("Home", ""), ("Blog", "blog/")]
+
+    def body(r):
+        return f"""
+{breadcrumbs_html(r, crumbs)}
+<section class="page-hero"><div class="wrap">
+  <h1>Fence &amp; Wall Tips for {CITY} Homeowners</h1>
+  <p class="lead">Practical advice on choosing, building and caring for fences, block walls and gates in the Lake Havasu climate.</p>
+</div></section>
+<section class="section"><div class="wrap">{blog_cards(r)}</div></section>"""
+    schema = {"@context": "https://schema.org", "@type": "Blog", "name": f"{BRAND} Blog", "url": f"{SITE_URL}/blog/",
+              "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": f'{SITE_URL}/blog/{p["slug"]}/', "datePublished": p["date"]} for p in BLOG]}
+    page("blog/", f"Fence & Wall Tips | {BRAND} Blog",
+         f"Fence, block wall and gate advice for {CITY}, AZ homeowners: materials, RV gates, monsoon prep and more.",
+         body, [schema, breadcrumb_schema(crumbs)], priority="0.7")
+
+
+def build_post(p):
+    crumbs = [("Home", ""), ("Blog", "blog/"), (p["title"], f'blog/{p["slug"]}/')]
+    schema = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["meta"],
+              "image": px(p["img"], 1200), "datePublished": p["date"], "dateModified": p["date"],
+              "author": {"@type": "Organization", "name": BRAND}, "publisher": {"@id": f"{SITE_URL}/#business"},
+              "mainEntityOfPage": f'{SITE_URL}/blog/{p["slug"]}/'}
+
+    def body(r):
+        secs = "".join(f"<h2>{esc(h)}</h2>" + "".join(f"<p>{esc(x)}</p>" for x in paras) for h, paras in p["sections"])
+        links = ", ".join(svc_link(r, s, t) for s, t in p["links"])
+        return f"""
+{breadcrumbs_html(r, crumbs)}
+<article class="section"><div class="wrap narrow post">
+  <p class="eyebrow">Blog &bull; {fmt_date(p["date"])}</p>
+  <h1 class="post-title">{esc(p["title"])}</h1>
+  {img(r, p["img"], "rounded", eager=True, sizes="(max-width: 860px) 100vw, 820px")}
+  <p class="lead">{esc(p["summary"])}</p>
+  {secs}
+  <div class="box post-cta"><h2>Need help with your project?</h2><p>Learn more about our {links}, or call for a free on-site estimate in {CITY} and nearby areas.</p>{tel_link("btn btn-call")}</div>
+</div></article>
+<section class="section alt"><div class="wrap">
+  <h2 class="center">More fence and wall tips</h2>
+  {blog_cards(r, exclude=p["slug"])}
+</div></section>"""
+    page(f'blog/{p["slug"]}/', p["seo"], p["meta"], body, [schema, breadcrumb_schema(crumbs)], og_img=p["img"], priority="0.6")
 
 
 def build_about():
@@ -763,7 +759,7 @@ def build_meta_files():
 
 
 def check_placeholders():
-    left = [n for n, v in [("PHONE", "555-01" in PHONE), ("EMAIL", "example.com" in EMAIL),
+    left = [n for n, v in [("PHONE", "555" in PHONE[:5]), ("EMAIL", "example.com" in EMAIL),
                            ("FORM_KEY", FORM_KEY.startswith("YOUR-")), ("PROD_URL", "example.com" in PROD_URL),
                            ("ROC_LICENSE", not ROC_LICENSE)] if v]
     if left:
@@ -778,7 +774,6 @@ def main():
         shutil.rmtree(OUT)
     os.makedirs(OUT)
     shutil.copytree(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets"), os.path.join(OUT, "assets"))
-    write_art()
     build_home()
     build_services_hub()
     for s in SERVICES:
@@ -786,6 +781,9 @@ def main():
     build_areas_hub()
     for c in CITIES:
         build_city(c)
+    build_blog_hub()
+    for p in BLOG:
+        build_post(p)
     build_about()
     build_contact()
     build_privacy()
