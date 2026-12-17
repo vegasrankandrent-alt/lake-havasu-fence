@@ -1,8 +1,12 @@
-name: Deploy site to GitHub Pages (backup for bare domain)
+name: Deploy site to GitHub Pages
 
-# Manual only until the real domain is set. Once DOMAIN is filled in below and in
-# site/build.py + site/content.py, add a push trigger:  push: { branches: [main] }
+# While DOMAIN is the placeholder, this publishes a noindex STAGING preview at
+# https://vegasrankandrent-alt.github.io/lake-havasu-fence/
+# Once DOMAIN is set (and the real details are in site/content.py and site/build.py),
+# it builds the production site as the bare-domain backup that forwards to www.
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -26,7 +30,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - name: Build site
+      - name: Build staging preview
+        if: env.DOMAIN == 'example.com'
+        run: python3 site/build.py
+      - name: Build production site
+        if: env.DOMAIN != 'example.com'
         run: |
           python3 site/build.py --prod
           # Backup copy on GitHub serves the bare domain and forwards visitors to www (main site is on Cloudflare Pages)

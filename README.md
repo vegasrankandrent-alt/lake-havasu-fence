@@ -16,7 +16,7 @@ Static, SEO-ready rank-and-rent site for fence installation, block walls and gat
 
 ## Hosting
 - **Cloudflare Pages** (main site, `www`): build command `python3 site/build.py` (staging) and later `--prod`, output directory `site/docs`. Project name `lake-havasu-fence` gives `lake-havasu-fence.pages.dev`.
-- **GitHub Pages** (backup, bare domain): `.github/workflows/pages.yml`, manual until the domain is set.
+- **GitHub Pages:** `.github/workflows/pages.yml` runs on every push. While `DOMAIN` is the placeholder it publishes a noindex preview at https://vegasrankandrent-alt.github.io/lake-havasu-fence/. Once the domain is set, it becomes the bare-domain backup.
 
 ## Pages
 Home (fence installation), blog (3 posts, edit `BLOG` in `site/content.py`), 7 service pages (fence installation, block walls, wrought iron, gates, pool fencing, vinyl, repair), 3 area pages (Desert Hills, Parker, Golden Shores), about, contact, legal pages, thank-you, 404, sitemap and robots.
