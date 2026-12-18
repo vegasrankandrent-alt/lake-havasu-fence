@@ -7,6 +7,7 @@
 Edit URLs below, and copy/services/cities in content.py.
 """
 import json, os, shutil, sys, html
+from urllib.parse import quote_plus
 from datetime import date
 from content import *
 
@@ -37,6 +38,32 @@ for _s in SERVICES:
 
 def tel_link(cls="", label=None):
     return f'<a class="{cls}" href="tel:{PHONE_TEL}">{label or "Call " + PHONE}</a>'
+
+
+MAP_QUERY = quote_plus(f"{STREET}, {CITY}, {STATE} {ZIP}")
+MAP_EMBED = f"https://www.google.com/maps?q={MAP_QUERY}&output=embed"
+MAP_LINK = f"https://www.google.com/maps/search/?api=1&query={MAP_QUERY}"
+MAP_DIRECTIONS = f"https://www.google.com/maps/dir/?api=1&destination={MAP_QUERY}"
+
+
+def footer_map():
+    return f"""
+  <div class="wrap footer-map">
+    <div class="footer-map-text">
+      <h2 class="footer-h">Find {esc(BRAND)} in {CITY}, {STATE}</h2>
+      <address>
+        <strong>{esc(BRAND)}</strong><br>
+        {STREET}<br>
+        {CITY}, {STATE} {ZIP}<br>
+        {tel_link("", PHONE)}
+      </address>
+      <p>We build fences, block walls and gates across {CITY} and nearby communities in {REGION}.</p>
+      <p class="footer-map-links"><a href="{MAP_DIRECTIONS.replace('&', '&amp;')}" target="_blank" rel="noopener">Get Directions</a> &middot; <a href="{MAP_LINK.replace('&', '&amp;')}" target="_blank" rel="noopener">View on Google Maps</a></p>
+    </div>
+    <div class="footer-map-frame">
+      <iframe src="{MAP_EMBED.replace('&', '&amp;')}" title="Map of {esc(BRAND)} at {STREET}, {CITY}, {STATE} {ZIP}" width="600" height="300" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </div>
+  </div>"""
 
 
 ROC_LINE = f" &middot; {esc(ROC_LICENSE)}" if ROC_LICENSE else ""
@@ -100,6 +127,7 @@ def footer(r):
     <div><p class="footer-h">Areas We Serve</p><ul><li><a href="{r}">Fencing in {CITY}</a></li>{loc}</ul></div>
     <div><p class="footer-h">Company</p><ul><li><a href="{r}about/">About Us</a></li><li><a href="{r}blog/">Blog</a></li><li><a href="{r}contact/">Contact Us</a></li><li><a href="{r}services/">All Services</a></li><li><a href="{r}service-areas/">All Areas We Serve</a></li></ul></div>
   </div>
+{footer_map()}
   <div class="wrap footer-bottom"><p>&copy; {date.today().year} {esc(BRAND)} &middot; Fence and block wall service in {CITY}, {STATE}{ROC_LINE}. All rights reserved.</p><p class="footer-legal"><a href="{r}privacy-policy/">Privacy Policy</a> &middot; <a href="{r}terms-and-conditions/">Terms &amp; Conditions</a> &middot; <a href="{r}cookie-policy/">Cookie Policy</a> &middot; <a href="{r}disclaimer/">Disclaimer</a></p></div>
 </footer>
 <a class="mobile-call" href="tel:{PHONE_TEL}" aria-label="Call {PHONE}">&#9742; Call Now: {PHONE}</a>
@@ -120,6 +148,7 @@ def business_schema():
         "email": EMAIL,
         "geo": {"@type": "GeoCoordinates", "latitude": GEO[0], "longitude": GEO[1]},
         "openingHours": HOURS_SCHEMA,
+        "hasMap": MAP_LINK,
         "areaServed": [{"@type": "City", "name": f"{CITY}, {STATE}"}] + [{"@type": "City", "name": f'{c["name"]}, {STATE}'} for c in CITIES],
         "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Fence and wall services",
                             "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": s["name"]}} for s in SERVICES]},
@@ -664,7 +693,7 @@ def build_privacy():
 <li>With the <strong>independent licensed contractor</strong> who provides your estimate and performs the work.</li>
 <li><strong>Web3Forms</strong> processes and delivers the estimate forms on this Site.</li>
 <li><strong>Cloudflare</strong> and <strong>GitHub</strong> host and secure the Site.</li>
-<li><strong>Google</strong> provides the fonts used on the Site.</li>
+<li><strong>Google</strong> provides the map embedded in our footer and the fonts used on the Site.</li>
 <li>A call-tracking or phone service provider, if your call is routed through one.</li>
 </ul>
 <p>We may also disclose information if required by law, to protect our rights, or in connection with a sale or transfer of the business.</p>"""),
@@ -708,6 +737,7 @@ def build_cookies():
         ("third-party", "Third-Party Services", """<p>Some features on the Site are provided by other companies, which may set their own cookies or collect technical data when they load:</p>
 <ul>
 <li><strong>Google Fonts</strong> &ndash; delivers the fonts used on the Site and may log your IP address.</li>
+<li><strong>Google Maps</strong> &ndash; the map in our footer may set cookies to show the map and remember your map settings.</li>
 <li><strong>Cloudflare</strong> &ndash; our hosting and security provider may set strictly necessary cookies to protect the Site from bots and attacks.</li>
 <li><strong>Web3Forms</strong> &ndash; processes estimate requests when you submit a form.</li>
 </ul>

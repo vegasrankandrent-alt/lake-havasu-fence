@@ -200,3 +200,11 @@ a.card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(43,29,22,.1)
 .post .rounded{margin:10px 0 24px}
 .post h2{margin-top:1.6em}
 .post-cta{margin-top:40px}
+
+/* footer map pack */
+.footer-map{display:grid;grid-template-columns:1fr 1.6fr;gap:30px;align-items:center;margin-top:40px;padding-top:32px;border-top:1px solid rgba(255,255,255,.12)}
+.footer-map address{font-style:normal;line-height:1.7;margin:0 0 12px}
+.footer-map-links a{color:var(--accent);font-weight:700}
+.footer-map-frame{border-radius:10px;overflow:hidden;background:#3d2a20}
+.footer-map-frame iframe{display:block;width:100%;height:300px}
+@media(max-width:860px){.footer-map{grid-template-columns:1fr}}
