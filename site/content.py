@@ -15,7 +15,8 @@ TRADE = "fence and block wall"          # used in running text: "your local {TRA
 PHONE = "(928) 589-4246"
 PHONE_TEL = "+19285894246"
 EMAIL = "admin@lakehavasufence.com"
-FORM_KEY = ""                           # Web3Forms access key for admin@lakehavasufence.com (forms show call/email until set)
+# Quote forms are sent by Web3Forms (web3forms.com) to admin@lakehavasufence.com (forwards to vegas.rankandrent@gmail.com).
+FORM_KEY = "337c2bfe-259c-4fb1-975b-018914cc1164"
 ROC_LICENSE = ""                        # e.g. "ROC 123456" once a licensed renter is in place
 HOURS = "Mon–Sat 7:00am–5:00pm"
 HOURS_SCHEMA = ["Mo-Sa 07:00-17:00"]

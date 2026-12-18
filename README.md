@@ -11,7 +11,7 @@ Live site: https://www.lakehavasufence.com (Cloudflare Pages, HTTPS). Static, SE
 - (928) 589-4246, admin@lakehavasufence.com
 
 ## Still to do
-1. **Web3Forms key:** create a free access key for admin@lakehavasufence.com at web3forms.com and set `FORM_KEY`. Until then, the estimate boxes show call/email buttons instead of a form.
+1. **Web3Forms:** quote forms post to Web3Forms with `FORM_KEY` (account admin@lakehavasufence.com, which forwards to vegas.rankandrent@gmail.com).
 2. **ROC license:** Arizona generally requires a contractor's ROC license number on its advertising. Set `ROC_LICENSE` (e.g. `"ROC 123456"`) once a licensed renter is in place; it shows in the footer. Confirm the rules at roc.az.gov.
 3. **Photos:** free Pexels photos (IDs in `IMG`). Swap in real job photos from the renter when you have them.
 
