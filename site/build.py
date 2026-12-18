@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Static site generator for Lake Havasu Fence & Wall.
+"""Static site generator for Lake Havasu Fence (lakehavasufence.com).
 
   python3 build.py            -> staging build (noindex, robots blocked) into ./docs
   python3 build.py --prod     -> production build (indexable) into ./docs
@@ -11,7 +11,7 @@ from datetime import date
 from content import *
 
 STAGING_URL = "https://lake-havasu-fence.pages.dev"   # Cloudflare Pages project URL
-PROD_URL = "https://www.example.com"                  # PLACEHOLDER: the real domain, with www
+PROD_URL = "https://www.lakehavasufence.com"
 
 PROD = "--prod" in sys.argv
 STAGING = not PROD
@@ -94,7 +94,7 @@ def footer(r):
     <div>
       <p class="footer-brand">{esc(BRAND)}</p>
       <p>Fence installation, block walls and gates serving {CITY}, {STATE} and {REGION}.</p>
-      <p><strong>Phone:</strong> {tel_link("", PHONE)}<br><strong>Email:</strong> <a href="mailto:{EMAIL}">{EMAIL}</a><br><strong>Hours:</strong> {HOURS}<br><strong>Service area:</strong> {CITY}, {STATE} {HOME_ZIPS}</p>
+      <p><strong>Phone:</strong> {tel_link("", PHONE)}<br><strong>Email:</strong> <a href="mailto:{EMAIL}">{EMAIL}</a><br><strong>Hours:</strong> {HOURS}<br><strong>Address:</strong> {STREET}, {CITY}, {STATE} {ZIP}</p>
     </div>
     <div><p class="footer-h">Services</p><ul>{svc}</ul></div>
     <div><p class="footer-h">Areas We Serve</p><ul><li><a href="{r}">Fencing in {CITY}</a></li>{loc}</ul></div>
@@ -107,7 +107,6 @@ def footer(r):
 
 
 def business_schema():
-    # Service-area business: no street address is published.
     s = {
         "@context": "https://schema.org",
         "@type": "HomeAndConstructionBusiness",
@@ -117,7 +116,8 @@ def business_schema():
         "telephone": PHONE,
         "image": px("hero", 1200),
         "priceRange": "$$",
-        "address": {"@type": "PostalAddress", "addressLocality": CITY, "addressRegion": STATE, "addressCountry": "US"},
+        "address": {"@type": "PostalAddress", "streetAddress": STREET, "addressLocality": CITY, "addressRegion": STATE, "postalCode": ZIP, "addressCountry": "US"},
+        "email": EMAIL,
         "geo": {"@type": "GeoCoordinates", "latitude": GEO[0], "longitude": GEO[1]},
         "openingHours": HOURS_SCHEMA,
         "areaServed": [{"@type": "City", "name": f"{CITY}, {STATE}"}] + [{"@type": "City", "name": f'{c["name"]}, {STATE}'} for c in CITIES],
@@ -229,6 +229,14 @@ def quote_form(r, service=None, city=None, compact=False, title="Get a Free Esti
     svc = opts([s["name"] for s in SERVICES] + ["Other / not sure"], service, "Choose a service")
     cty = opts([CITY] + [c["name"] for c in CITIES] + ["Other"], city, "Choose your city")
     msg = f'<label>Tell us about the project<textarea name="job_details" rows="{2 if compact else 3}" required placeholder="e.g. 120 ft block wall along the back of the lot, RV gate on the side"></textarea></label><label>Best time to reach you <span class="opt">(optional)</span><input name="best_time" placeholder="e.g. weekday mornings"></label>'
+    if not FORM_KEY:
+        return f"""<div class="quote-form{' compact' if compact else ''}">
+  <p class="form-title">{title}</p>
+  <p class="form-sub">Fast response. No obligation.</p>
+  <p>Call or text us with the type of fence or wall, roughly how long, and any gates you need. A photo of the area helps.</p>
+  <a class="btn btn-call btn-lg btn-block" href="tel:{PHONE_TEL}">Call {PHONE}</a>
+  <p class="form-note">Or email <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+</div>"""
     return f"""<form class="quote-form{' compact' if compact else ''}" action="https://api.web3forms.com/submit" method="POST">
   <p class="form-title">{title}</p>
   <p class="form-sub">Fast response. No obligation.</p>
@@ -595,6 +603,7 @@ def build_contact():
     <p class="big-phone">{tel_link("", PHONE)}</p>
     <p><strong>Hours:</strong> {HOURS}</p>
     <p><strong>Email:</strong> <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+    <p><strong>Address:</strong> {STREET}, {CITY}, {STATE} {ZIP}</p>
     <p><strong>Service area:</strong> {CITY}, {STATE} {HOME_ZIPS} and nearby communities, including {", ".join(c["name"] for c in CITIES)}.</p>
     <p>A rough length, the type of fence or wall you want, and a photo of the area help us give you a faster estimate.</p>
     {img(r, "fence", "rounded")}
@@ -632,7 +641,7 @@ def legal_page(slug, name, title, meta, sections):
 
 
 def contact_block():
-    return f"""<p>{esc(BRAND)}<br>{CITY}, {STATE}<br>Phone: {tel_link("", PHONE)}<br>Email: <a href="mailto:{EMAIL}">{EMAIL}</a></p>"""
+    return f"""<p>{esc(BRAND)}<br>{STREET}<br>{CITY}, {STATE} {ZIP}<br>Phone: {tel_link("", PHONE)}<br>Email: <a href="mailto:{EMAIL}">{EMAIL}</a></p>"""
 
 
 def build_privacy():
@@ -760,12 +769,12 @@ def build_meta_files():
 
 def check_placeholders():
     left = [n for n, v in [("PHONE", "555" in PHONE[:5]), ("EMAIL", "example.com" in EMAIL),
-                           ("FORM_KEY", FORM_KEY.startswith("YOUR-")), ("PROD_URL", "example.com" in PROD_URL),
+                           ("FORM_KEY", not FORM_KEY), ("PROD_URL", "example.com" in PROD_URL),
                            ("ROC_LICENSE", not ROC_LICENSE)] if v]
     if left:
         print("WARNING: placeholders still set: " + ", ".join(left))
-        if PROD and set(left) - {"ROC_LICENSE"}:
-            sys.exit("Refusing to build --prod with placeholder phone/email/form key/domain. Update content.py and build.py.")
+        if PROD and set(left) - {"ROC_LICENSE", "FORM_KEY"}:
+            sys.exit("Refusing to build --prod with placeholder phone/email/domain. Update content.py and build.py.")
 
 
 def main():

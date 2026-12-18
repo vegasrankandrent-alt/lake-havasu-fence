@@ -8,17 +8,19 @@ PLACEHOLDERS to replace before going live (build.py warns while any are left):
   ROC_LICENSE        -> the renter's Arizona ROC license number (see README)
 """
 
-BRAND = "Lake Havasu Fence & Wall"
+BRAND = "Lake Havasu Fence"
 LOGO_MARK = "LH"
-LOGO_A, LOGO_B = "Lake Havasu", "Fence & Wall"
+LOGO_A, LOGO_B = "Lake Havasu", "Fence"
 TRADE = "fence and block wall"          # used in running text: "your local {TRADE} company"
-PHONE = "(555) 555-5555"                # PLACEHOLDER
-PHONE_TEL = "+15555555555"              # PLACEHOLDER
-EMAIL = "info@example.com"              # PLACEHOLDER
-FORM_KEY = "YOUR-WEB3FORMS-ACCESS-KEY"  # PLACEHOLDER
+PHONE = "(928) 589-4246"
+PHONE_TEL = "+19285894246"
+EMAIL = "admin@lakehavasufence.com"
+FORM_KEY = ""                           # Web3Forms access key for admin@lakehavasufence.com (forms show call/email until set)
 ROC_LICENSE = ""                        # e.g. "ROC 123456" once a licensed renter is in place
 HOURS = "Mon–Sat 7:00am–5:00pm"
 HOURS_SCHEMA = ["Mo-Sa 07:00-17:00"]
+STREET = "60 Acoma Blvd #1610"
+ZIP = "86403"
 CITY, STATE, STATE_NAME = "Lake Havasu City", "AZ", "Arizona"
 HOME_ZIPS = "86403, 86404, 86406"
 GEO = (34.4839, -114.3225)

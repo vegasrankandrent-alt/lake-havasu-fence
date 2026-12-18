@@ -1,9 +1,7 @@
 name: Deploy site to GitHub Pages
 
-# While DOMAIN is the placeholder, this publishes a noindex STAGING preview at
-# https://vegasrankandrent-alt.github.io/lake-havasu-fence/
-# Once DOMAIN is set (and the real details are in site/content.py and site/build.py),
-# it builds the production site as the bare-domain backup that forwards to www.
+# Builds the production site and publishes it at https://www.lakehavasufence.com
+# (custom domain set in Settings > Pages; GitHub redirects the bare domain to www and serves HTTPS).
 on:
   push:
     branches: [main]
@@ -18,9 +16,6 @@ concurrency:
   group: pages
   cancel-in-progress: true
 
-env:
-  DOMAIN: example.com   # PLACEHOLDER: bare domain, no www
-
 jobs:
   deploy:
     environment:
@@ -30,24 +25,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - name: Build staging preview
-        if: env.DOMAIN == 'example.com'
-        run: python3 site/build.py
-      - name: Build production site
-        if: env.DOMAIN != 'example.com'
+      - name: Build site
         run: |
           python3 site/build.py --prod
-          # Backup copy on GitHub serves the bare domain and forwards visitors to www (main site is on Cloudflare Pages)
-          echo "$DOMAIN" > site/docs/CNAME
-          python3 - <<'PY'
-          import os, pathlib
-          d = os.environ["DOMAIN"]
-          tag = f"<script>if(location.hostname==='{d}')location.replace('https://www.{d}'+location.pathname+location.search+location.hash)</script>"
-          for p in pathlib.Path('site/docs').rglob('*.html'):
-              s = p.read_text(encoding='utf-8')
-              if tag not in s:
-                  p.write_text(s.replace('<head>', '<head>' + tag, 1), encoding='utf-8')
-          PY
+          echo "www.lakehavasufence.com" > site/docs/CNAME
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site/docs
