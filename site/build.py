@@ -338,6 +338,7 @@ def build_home():
     <h2>Fences and walls built for Lake Havasu</h2>
     <p>A fence in Lake Havasu City has to handle summers over 110°F, strong UV, monsoon wind and the occasional dust storm. Materials that last for decades elsewhere can fade, warp or crack here in a few years. We build fences and walls with that in mind, from the footing up.</p>
     <p>We handle {svc_link(r, "fence-installation", "new fence installation")}, {svc_link(r, "block-walls", "block walls")}, {svc_link(r, "wrought-iron-fencing", "wrought iron view fencing")}, {svc_link(r, "gates", "RV and driveway gates")}, {svc_link(r, "pool-fencing", "pool fencing")}, {svc_link(r, "vinyl-fencing", "vinyl fencing")} and {svc_link(r, "fence-repair", "fence and wall repair")}. Every project starts with a free on-site estimate.</p>
+    <p>Helping family or friends outside Lake Havasu? We recommend <a href="https://chandlerfenceandgate.com/" target="_blank">custom gate installation</a> in Chandler, a trusted <a href="https://www.munciefence.com/" target="_blank">privacy fence contractor</a> in Muncie, Indiana, and <a href="https://glendalefenceinstallationpros.com/" target="_blank">Fence Installation Services</a> in Glendale.</p>
     <p>{tel_link("btn btn-call")}</p>
   </div>
   <div>{img(r, "wall", "rounded")}</div>
