@@ -239,7 +239,7 @@ def service_cards(r, exclude=None):
     for s in SERVICES:
         if s["slug"] == exclude:
             continue
-        out.append(f'<a class="card" href="{r}services/{s["slug"]}/"><h3>{s["name"]}</h3><p>{esc(s["short"])}</p><span class="more">Learn more &rarr;</span></a>')
+        out.append(f'<a class="card post-card" href="{r}services/{s["slug"]}/">{img(r, s["art"], "post-thumb", sizes="(max-width: 800px) 100vw, 25vw")}<h3>{s["name"]}</h3><p>{esc(s["short"])}</p><span class="more">Learn more &rarr;</span></a>')
     return f'<div class="cards">{"".join(out)}</div>'
 
 
