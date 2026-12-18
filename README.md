@@ -5,6 +5,7 @@ Live site: https://www.lakehavasufence.com (Cloudflare Pages, HTTPS). Static, SE
 - Edit business details, copy, services, cities, photos and blog posts in `site/content.py`; layout in `site/build.py`.
 - Every push to `main` rebuilds the site on Cloudflare Pages and the GitHub Pages backup.
 - Local build: `python3 site/build.py --prod` (live) or `python3 site/build.py` (noindex staging). Output goes to `site/docs/`.
+- **How we build and update these sites:** see [SOP.md](SOP.md).
 
 ## Business details (site/content.py)
 - Lake Havasu Fence, 60 Acoma Blvd #1610, Lake Havasu City, AZ 86403
