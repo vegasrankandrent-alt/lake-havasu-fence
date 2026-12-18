@@ -31,7 +31,7 @@ COUNTY = "Mohave County"
 IMG = {
     "hero": (8527366, "Lake and desert mountains under a blue sky"),
     "fence": (11903184, "Backyard with a wooden privacy fence along the property line"),
-    "install": (36617431, "Workers setting a new fence post"),
+    "install": (8677183, "White wood rail fence along a grassy yard"),
     "wall": (11341077, "Gray concrete block wall"),
     "iron": (14747824, "Black wrought iron fence with spear-top pickets"),
     "gate": (10643339, "Wrought iron driveway gate"),
