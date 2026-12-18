@@ -1,9 +1,9 @@
 # Lake Havasu Fence
 
-Live site: https://www.lakehavasufence.com (GitHub Pages, HTTPS). Static, SEO-ready site for fence installation, block walls and gates in Lake Havasu City, AZ.
+Live site: https://www.lakehavasufence.com (Cloudflare Pages, HTTPS). Static, SEO-ready site for fence installation, block walls and gates in Lake Havasu City, AZ.
 
 - Edit business details, copy, services, cities, photos and blog posts in `site/content.py`; layout in `site/build.py`.
-- Every push to `main` rebuilds and publishes the live site (`.github/workflows/pages.yml`).
+- Every push to `main` rebuilds the site on Cloudflare Pages and the GitHub Pages backup.
 - Local build: `python3 site/build.py --prod` (live) or `python3 site/build.py` (noindex staging). Output goes to `site/docs/`.
 
 ## Business details (site/content.py)
@@ -16,6 +16,7 @@ Live site: https://www.lakehavasufence.com (GitHub Pages, HTTPS). Static, SEO-re
 3. **Photos:** free Pexels photos (IDs in `IMG`). Swap in real job photos from the renter when you have them.
 
 ## Hosting
-- **GitHub Pages:** Settings > Pages, Source = GitHub Actions, custom domain `www.lakehavasufence.com`, Enforce HTTPS on.
-- **DNS (Namecheap):** `CNAME www -> vegasrankandrent-alt.github.io`; `A @ -> 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153`.
-- `functions/_middleware.js` is only used if the site is ever moved to Cloudflare Pages.
+- **Cloudflare Pages** (main site, www): project `lake-havasu-fence`, connected to this repo, production branch `main`, build command `python3 site/build.py --prod`, output directory `site/docs`. Custom domain `www.lakehavasufence.com`.
+- **GitHub Pages** (backup, bare domain): `.github/workflows/pages.yml` publishes to `lakehavasufence.com` and forwards visitors to www. Settings > Pages: Source = GitHub Actions, custom domain `lakehavasufence.com`, Enforce HTTPS on.
+- **DNS (Namecheap):** `CNAME www -> lake-havasu-fence.pages.dev`; `A @ -> 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153` (GitHub Pages).
+- `functions/_middleware.js` sends lakehavasufence.com and the pages.dev address to www if they ever reach Cloudflare.

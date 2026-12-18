@@ -1,7 +1,8 @@
-name: Deploy site to GitHub Pages
+name: Deploy site to GitHub Pages (backup for bare domain)
 
-# Builds the production site and publishes it at https://www.lakehavasufence.com
-# (custom domain set in Settings > Pages; GitHub redirects the bare domain to www and serves HTTPS).
+# Main site: Cloudflare Pages serves https://www.lakehavasufence.com
+#   (build command: python3 site/build.py --prod, output directory: site/docs).
+# This backup copy on GitHub Pages serves the bare domain lakehavasufence.com and forwards visitors to www.
 on:
   push:
     branches: [main]
@@ -16,6 +17,9 @@ concurrency:
   group: pages
   cancel-in-progress: true
 
+env:
+  DOMAIN: lakehavasufence.com
+
 jobs:
   deploy:
     environment:
@@ -28,7 +32,16 @@ jobs:
       - name: Build site
         run: |
           python3 site/build.py --prod
-          echo "www.lakehavasufence.com" > site/docs/CNAME
+          echo "$DOMAIN" > site/docs/CNAME
+          python3 - <<'PY'
+          import os, pathlib
+          d = os.environ["DOMAIN"]
+          tag = f"<script>if(location.hostname==='{d}')location.replace('https://www.{d}'+location.pathname+location.search+location.hash)</script>"
+          for p in pathlib.Path('site/docs').rglob('*.html'):
+              s = p.read_text(encoding='utf-8')
+              if tag not in s:
+                  p.write_text(s.replace('<head>', '<head>' + tag, 1), encoding='utf-8')
+          PY
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site/docs
