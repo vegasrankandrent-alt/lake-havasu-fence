@@ -1,0 +1,143 @@
+# SOP: Building and updating a rank-and-rent site
+
+This is the standard flow for every local lead-gen site on this account. It is based on how
+lakehavasufence.com was built (this repo). Use this repo as the template for new sites.
+
+Sister repos that follow the same pattern: `norwalk-mobile-mechanic-staging`, `hesperia-handyman`.
+
+---
+
+## 1. How a site is put together
+
+| Piece | Where | What it does |
+|---|---|---|
+| Content | `site/content.py` | Business name, phone, email, address, hours, services, cities, blog posts, photo IDs, form key. **Almost every change happens here.** |
+| Layout | `site/build.py` | Turns the content into HTML pages, schema, sitemap and robots.txt. Also holds `STAGING_URL` and `PROD_URL`. |
+| Styles and JS | `site/assets/` | CSS, `main.js`, favicon. |
+| Build output | `site/docs/` | Generated. Never edit or commit it (it is in `.gitignore`). |
+| Redirects | `functions/_middleware.js` | Sends the bare domain and the pages.dev address to `www`. |
+| Backup host | `.github/workflows/pages.yml` | Publishes the bare domain on GitHub Pages and forwards visitors to `www`. |
+
+Build commands:
+
+```bash
+python3 site/build.py          # staging build: noindex, robots blocked, yellow STAGING bar
+python3 site/build.py --prod   # live build: indexable, sitemap points at PROD_URL
+```
+
+The build prints `WARNING: placeholders still set: ...` while `FORM_KEY` or `ROC_LICENSE` are empty,
+and refuses a `--prod` build while the phone, email or domain are still placeholders.
+
+---
+
+## 2. The golden rule: branch, PR, preview, OK, merge
+
+**A push to `main` is a live deploy** (Cloudflare Pages for `www`, GitHub Pages for the bare domain).
+So nothing goes straight to `main`.
+
+1. Create a branch, e.g. `photos-service-cards` or `form-key`.
+2. Make the change, then run `python3 site/build.py --prod` locally to make sure it builds with no errors.
+3. Open a pull request. Cloudflare Pages comments on the PR with a **preview link**
+   (`https://<hash>.<project>.pages.dev`).
+4. Send Mike the PR link and the preview link. Check the changed pages on the preview, on mobile too.
+5. **Merge only after Mike says OK.** Merging deploys to the live site within a couple of minutes.
+6. After merge, check the live page and hard refresh (or open in a private window) to beat the cache.
+
+---
+
+## 3. Building a new site from this template
+
+1. **Create the repo** (private) on the account, named after the domain, e.g. `city-trade`.
+   Copy in everything from this repo except `.git` and `site/docs/`.
+2. **`site/content.py`**: replace every business detail:
+   `BRAND`, `LOGO_*`, `TRADE`, `PHONE`, `PHONE_TEL`, `EMAIL`, `HOURS`, `STREET`, `ZIP`, `CITY/STATE`,
+   `HOME_ZIPS`, `GEO`, `REGION`, `COUNTY`, then rewrite `SERVICES`, `CITIES` and `BLOG` for the new trade and area.
+   Leave `FORM_KEY = ""` until the inbox exists (see section 5).
+3. **`site/build.py`**: set `STAGING_URL` to the Cloudflare Pages address and `PROD_URL` to `https://www.<domain>`.
+   Search the file for any wording that is specific to the old trade (e.g. "fence") and update it.
+4. **`functions/_middleware.js`**: set `CANONICAL`. Keep `REDIRECT_HOSTS` **empty** while the site lives only on
+   pages.dev; fill it in (bare domain + pages.dev address) once the real domain is live.
+5. **`.github/workflows/pages.yml`**: set `DOMAIN` to the bare domain.
+6. **`README.md`**: update the business details, hosting notes and "Still to do" list.
+7. **Photos**: pick Pexels photos (section 4).
+8. **Licensing**: check whether the state/trade requires a license number on ads (e.g. Arizona ROC).
+   If so, set `ROC_LICENSE` (or the equivalent) once a licensed renter is in place.
+9. Build with `python3 site/build.py` and click through every page before going live.
+
+### Hosting setup (one time per site)
+
+- **Cloudflare Pages**: Create project, connect the GitHub repo, production branch `main`,
+  build command `python3 site/build.py --prod`, output directory `site/docs`. Add custom domain `www.<domain>`.
+- **GitHub Pages (backup)**: repo Settings > Pages: Source = GitHub Actions, custom domain `<domain>`, Enforce HTTPS on.
+- **DNS (Namecheap)**: `CNAME www -> <project>.pages.dev`;
+  `A @ -> 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153`.
+- After DNS is live, fill in `REDIRECT_HOSTS` in the middleware (via a PR) and submit
+  `https://www.<domain>/sitemap.xml` in Google Search Console.
+
+---
+
+## 4. Photos
+
+- Photos are free **Pexels** photos, hotlinked from images.pexels.com. Each entry in `IMG` is
+  `"key": (pexels_id, "alt text")`. The ID is the number at the end of the Pexels URL,
+  e.g. `pexels.com/photo/white-fence-8677183/` -> `8677183`.
+- Each service has an `"art"` key that picks its photo. That photo shows on the **service card**
+  (home page and services page) and on the **service page** itself. Blog posts use `"img"`.
+- To change a photo: add or edit the `IMG` entry, point the service's `"art"` at it, then PR + preview as usual.
+- Mike can send his own Pexels links; just take the ID from each link.
+- Always write real alt text that describes the photo (it helps SEO and accessibility).
+- Swap in real job photos from the renter when available (put them in `site/assets/img/` and adjust `img()`/`px()` in `build.py`).
+
+---
+
+## 5. Contact form (Web3Forms)
+
+The quote form only appears when `FORM_KEY` is set. While it is empty, every estimate box shows
+**Call** and **Email** buttons instead, so the site still works.
+
+### Turning the form on
+
+1. Make sure the site's inbox (e.g. `admin@<domain>`) receives mail.
+2. Go to **web3forms.com**, enter that inbox address and create an access key. The key arrives by email.
+3. On a branch, set `FORM_KEY = "<the key>"` in `site/content.py` and open a PR.
+   (The key is public by design; it sits in the page HTML.)
+
+### Testing the form (required before merging)
+
+1. Open the PR's pages.dev preview and go to **/contact/**. Confirm the form shows name, phone,
+   service, city and project fields (not just call/email buttons).
+2. Submit **one** real test: name `TEST - please ignore`, a real phone number, any service and city.
+3. Confirm:
+   - the browser lands on the **/thank-you/** page (on the live domain, since the redirect uses `PROD_URL`);
+   - the email **"New estimate request - <Brand>"** arrives in the inbox within a few minutes (check spam too);
+   - every field you filled in is in the email.
+4. Try submitting with a required field empty: the browser should block it.
+5. Note the result on the PR, get Mike's OK, merge, then repeat one test on the live site.
+6. Re-test the form any time the form code, the inbox or the key changes, and after the site is rented
+   (form email should forward to the renter, or the renter's inbox gets its own key).
+
+Spam protection: a hidden `botcheck` honeypot field is already in the form.
+
+---
+
+## 6. Pre-launch checklist
+
+- [ ] Phone, email, address and hours are correct on every page (header, footer, contact page, schema).
+- [ ] Phone links dial the right number on a phone.
+- [ ] Form tested end to end (section 5), or call/email fallback is intentional.
+- [ ] License number set if the state requires it.
+- [ ] Every service and city page has a photo, title, meta description and FAQs.
+- [ ] `--prod` build: no STAGING bar, robots allows crawling, sitemap uses the real domain.
+- [ ] `www` loads over HTTPS; bare domain and pages.dev forward to `www`.
+- [ ] Sitemap submitted in Google Search Console; Google Business Profile links to the site.
+
+## 7. Routine updates
+
+| Change | Edit | Then |
+|---|---|---|
+| Phone / email / hours | `site/content.py` | PR, preview, OK, merge |
+| Service or city copy | `SERVICES` / `CITIES` in `content.py` | PR, preview, OK, merge |
+| New blog post | add to `BLOG` in `content.py` | PR, preview, OK, merge |
+| Photo | `IMG` + `"art"`/`"img"` key | PR, preview, OK, merge |
+| Form key | `FORM_KEY` | PR, **form test**, OK, merge, live test |
+| Layout / design | `site/build.py`, `site/assets/` | PR, preview on mobile and desktop, OK, merge |
