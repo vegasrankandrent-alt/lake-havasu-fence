@@ -92,11 +92,11 @@ So nothing goes straight to `main`.
       2. Set `STAGING_URL` in `build.py` to the github.io preview address (so the 404 page and form redirect point
          there), then run the **staging** build (`python3 site/build.py`: noindex, robots blocked, STAGING bar,
          placeholders in). Switch `STAGING_URL` to the pages.dev address when Cloudflare is connected.
-      3. **The owner creates the empty public repo** (Claude can only create private repos here), using the
-         prefilled link `https://github.com/new?name=<repo>-preview&visibility=public`; Claude sends that link.
-         Then Claude pushes only the built `site/docs/` output to `<repo>-preview` and turns on
-         GitHub Pages for it (Settings > Pages, deploy from the `main` branch, root folder). GitHub Pages is free on
-         public repos; only built HTML is public, never the source.
+      3. **Claude creates the public repo in the owner's Chrome** (the API here only makes private repos): open
+         `https://github.com/new?name=<repo>-preview&visibility=public` and press Create. Push only the built
+         `site/docs/` output to it. Then, also in Chrome (the API refuses this step): repo **Settings > Pages >
+         Deploy from a branch > `main`, `/ (root)` > Save**. GitHub Pages is free on public repos; only built HTML
+         is public, never the source. The STAGING bar on every page says it's a preview, not a live business.
       4. Open the github.io link and check the home page, a service page, a city page and the nav links load
          before sending it. Re-push the preview repo after every change.
       5. Once the NAP is in and Cloudflare is connected, the `pages.dev` link replaces it; archive or delete the
