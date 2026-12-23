@@ -106,6 +106,7 @@ So nothing goes straight to `main`.
       > 2. The business address to show on the site and Google (or say if it should be hidden)
       > 3. The email address where quote requests should go
       > 4. The [state] contractor license number, if one is needed
+      > 5. 3 real customer reviews (name or initials, town, a few sentences, star rating)
       > Once I have these I'll connect Cloudflare and send the live preview link. Thanks!
 
     Drop the lines that aren't missing. Nothing goes live until every placeholder is replaced.
@@ -166,18 +167,67 @@ Spam protection: a hidden `botcheck` honeypot field is already in the form.
 
 ---
 
-## 6. Pre-launch checklist
+## 6. Reviews
+
+Every site gets a **reviews section with room for 3 reviews**. They must be **real reviews from real customers**.
+
+- **Never write made-up reviews**, even as placeholders. Fake reviews mislead homeowners, break FTC rules
+  (the FTC's 2024 rule on fake reviews allows civil penalties), and get sites and Google listings penalized.
+- **No reviews yet:** the reviews section stays hidden. The "why choose us" / trust block (free estimates,
+  written quotes, hours, etc.) fills that spot, using only true statements.
+- **Getting reviews:** the draft message to Mike (section 3, step 10) asks for 3 real customer reviews:
+  name or initials, town, a few sentences and the star rating, with the customer's OK to post them.
+  Reviews copied from the business's Google profile are fine with the business's permission; link to the profile.
+- **Where they go:** `REVIEWS` in `site/content.py`, as `(name, town, stars, text)`. The section renders
+  only when the list has entries. (Template to-do: this list and section aren't in `build.py` yet;
+  add them on the next site build.)
+- **Schema:** don't add `AggregateRating`/`Review` schema for reviews the business shows about itself;
+  Google ignores self-serving review stars for local businesses and it can trigger a manual action.
+
+---
+
+## 7. SEO standards
+
+What the template already does on every page (keep it that way on every new site):
+
+- **Unique `<title>` and meta description** per page, with the service + city keyword
+  (e.g. "Fence Installation Lake Havasu City AZ | Free Estimates"), title under ~60 characters,
+  description under ~155.
+- **One H1 per page** that matches the page's keyword; H2s for sections.
+- **Canonical URL**, Open Graph tags, and `index, follow` on the live build (`noindex` on staging and the
+  thank-you page).
+- **Schema (JSON-LD):** LocalBusiness with NAP, hours, geo and map; BreadcrumbList; FAQPage on pages with FAQs.
+- **Page structure:** one page per service, one page per nearby city, a services hub, a service-areas hub,
+  and blog posts that link back to service pages (internal links with descriptive anchor text).
+- **NAP identical everywhere:** header, footer, contact page, schema and the Google Business Profile.
+- **Images:** descriptive alt text, width/height set, lazy loading below the fold, responsive `srcset`.
+- **`sitemap.xml` and `robots.txt`** generated on every build; submit the sitemap in Google Search Console at launch.
+- **Fast and mobile-first:** static HTML, no heavy scripts; check every new site on a phone.
+
+Content rules for new sites:
+
+- Write for the local area: real neighborhoods, ZIPs, climate and local issues (e.g. desert heat, monsoon wind),
+  not generic text. No copy-pasted text between sites.
+- Each service page: ~400+ words, a "signs you need it" list, what's included, and 3 FAQs.
+- Each city page: unique intro about that town, its ZIPs, and links to the main services.
+- At least 3 blog posts answering real local questions, each linking to 1–2 service pages.
+- Don't stuff keywords; one clear target phrase per page.
+
+---
+
+## 8. Pre-launch checklist
 
 - [ ] Real NAP in place: no 555 phone, no "ADDRESS TBD", no example.com email. Phone, email, address and hours are correct on every page (header, footer, contact page, schema).
 - [ ] Phone links dial the right number on a phone.
 - [ ] Form tested end to end (section 5), or call/email fallback is intentional.
 - [ ] License number set if the state requires it.
 - [ ] Every service and city page has a photo, title, meta description and FAQs.
+- [ ] Reviews section shows only real reviews (or is hidden); no review schema.
 - [ ] `--prod` build: no STAGING bar, robots allows crawling, sitemap uses the real domain.
 - [ ] `www` loads over HTTPS; bare domain and pages.dev forward to `www`.
 - [ ] Sitemap submitted in Google Search Console; Google Business Profile links to the site.
 
-## 7. Routine updates
+## 9. Routine updates
 
 | Change | Edit | Then |
 |---|---|---|
