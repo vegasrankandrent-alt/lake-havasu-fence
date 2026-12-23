@@ -53,11 +53,15 @@ So nothing goes straight to `main`.
    `BRAND`, `LOGO_*`, `TRADE`, `PHONE`, `PHONE_TEL`, `EMAIL`, `HOURS`, `STREET`, `ZIP`, `CITY/STATE`,
    `HOME_ZIPS`, `GEO`, `REGION`, `COUNTY`, then rewrite `SERVICES`, `CITIES` and `BLOG` for the new trade and area.
    Leave `FORM_KEY = ""` until the inbox exists (see section 5).
-   **No phone number yet?** Use the placeholder `PHONE = "(555) 555-5555"` and `PHONE_TEL = "+15555555555"`
-   so the site can still be built and previewed. The build flags it as a placeholder and **refuses a
-   `--prod` build** until the real call-tracking number is in, so a site can't go live with 555.
-   While the placeholder is in, set the Cloudflare Pages build command to `python3 site/build.py`
-   (staging, noindex), or every Cloudflare build fails. Switch it to `--prod` once the real number is set.
+   **No NAP (name, address, phone) yet?** Build the site anyway with placeholders, then follow step 10:
+   - Phone: `PHONE = "(555) 555-5555"`, `PHONE_TEL = "+15555555555"`. The build flags it and **refuses a
+     `--prod` build** until the real number is in, so a site can't go live with 555. While it's in, set the
+     Cloudflare Pages build command to `python3 site/build.py` (staging, noindex), or every Cloudflare build
+     fails. Switch it to `--prod` once the real number is set.
+   - Address: `STREET = "ADDRESS TBD"` and the city's main ZIP. The build does **not** check this one, so it
+     must be on the step 10 list.
+   - Email: `admin@<domain>` once the inbox exists; until then `info@example.com` (the build flags it).
+   - Name: use the domain-based brand (e.g. "Lake Havasu Fence"); it rarely needs a placeholder.
 3. **`site/build.py`**: set `STAGING_URL` to the Cloudflare Pages address and `PROD_URL` to `https://www.<domain>`.
    Search the file for any wording that is specific to the old trade (e.g. "fence") and update it.
 4. **`functions/_middleware.js`**: set `CANONICAL`. Keep `REDIRECT_HOSTS` **empty** while the site lives only on
@@ -68,6 +72,20 @@ So nothing goes straight to `main`.
 8. **Licensing**: check whether the state/trade requires a license number on ads (e.g. Arizona ROC).
    If so, set `ROC_LICENSE` (or the equivalent) once a licensed renter is in place.
 9. Build with `python3 site/build.py` and click through every page before going live.
+10. **After the build, if any NAP detail is still a placeholder**, Claude ends the build reply with:
+    - a **reminder list for Mike** of exactly what is still missing (phone, address, email, license number,
+      Web3Forms key) and where each one goes in `content.py`;
+    - a **draft message** Mike can copy and send to whoever supplies those details (the renter or business
+      owner). Template:
+
+      > Hi [name], the [Brand] website is built and ready to go live. To finish it I just need:
+      > 1. The phone number customers should call (or I'll set up a tracking number that forwards to you)
+      > 2. The business address to show on the site and Google (or tell me if you prefer it hidden)
+      > 3. The email address where quote requests should go
+      > 4. Your [state] contractor license number, if you have one
+      > Once I have these, the site goes live the same day. Thanks!
+
+    Drop the lines that aren't missing. Nothing goes live until every placeholder is replaced.
 
 ### Hosting setup (one time per site)
 
@@ -127,7 +145,7 @@ Spam protection: a hidden `botcheck` honeypot field is already in the form.
 
 ## 6. Pre-launch checklist
 
-- [ ] Real phone number in place (no 555 placeholder). Phone, email, address and hours are correct on every page (header, footer, contact page, schema).
+- [ ] Real NAP in place: no 555 phone, no "ADDRESS TBD", no example.com email. Phone, email, address and hours are correct on every page (header, footer, contact page, schema).
 - [ ] Phone links dial the right number on a phone.
 - [ ] Form tested end to end (section 5), or call/email fallback is intentional.
 - [ ] License number set if the state requires it.
