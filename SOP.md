@@ -37,9 +37,9 @@ So nothing goes straight to `main`.
 
 1. Create a branch, e.g. `photos-service-cards` or `form-key`.
 2. Make the change, then run `python3 site/build.py --prod` locally to make sure it builds with no errors.
-3. Open a pull request. Cloudflare Pages comments on the PR with a **preview link**
-   (`https://<hash>.<project>.pages.dev`).
-4. Send Mike the PR link and the preview link. Check the changed pages on the preview, on mobile too.
+3. Open a pull request. Cloudflare Pages comments on the PR with a **preview link**: use the
+   **Branch Preview URL** (`https://<branch-name>.<project>.pages.dev`), which updates with every push.
+4. **Always** send Mike the PR link **and** the preview link. Check the changed pages on the preview, on mobile too.
 5. **Merge only after Mike says OK.** Merging deploys to the live site within a couple of minutes.
 6. After merge, check the live page and hard refresh (or open in a private window) to beat the cache.
 
@@ -72,7 +72,12 @@ So nothing goes straight to `main`.
 8. **Licensing**: check whether the state/trade requires a license number on ads (e.g. Arizona ROC).
    If so, set `ROC_LICENSE` (or the equivalent) once a licensed renter is in place.
 9. Build with `python3 site/build.py` and click through every page before going live.
-10. **After the build, if any NAP detail is still a placeholder**, Claude ends the build reply with:
+10. **After every build, Claude's reply always starts with the preview link** so Mike can click through the site:
+    - New site, before the domain is live: `https://<project>.pages.dev` (the Cloudflare Pages project address).
+    - Any change on a branch/PR: the **Branch Preview URL** from the Cloudflare bot comment on the PR,
+      `https://<branch-name>.<project>.pages.dev` (it always shows the branch's latest push).
+      Example: `https://add-site-sop.lake-havasu-fence.pages.dev`.
+    If any NAP detail is still a placeholder, the reply then also includes:
     - a **reminder list for Mike** of exactly what is still missing (phone, address, email, license number,
       Web3Forms key) and where each one goes in `content.py`;
     - a **draft message** Mike can copy and send to whoever supplies those details (the renter or business
