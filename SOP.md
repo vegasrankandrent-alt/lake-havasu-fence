@@ -1,0 +1,274 @@
+# SOP: Building and updating a rank-and-rent site
+
+This is the standard flow for every local lead-gen site on this account. It is based on how
+lakehavasufence.com was built (this repo). Use this repo as the template for new sites.
+
+**Who's who:** "the owner" is the account owner who asks Claude for the work and approves merges.
+**Mike** is the reviewer the owner sends previews to.
+
+Sister repos that follow the same pattern: `norwalk-mobile-mechanic-staging`, `hesperia-handyman`.
+
+---
+
+## 1. How a site is put together
+
+| Piece | Where | What it does |
+|---|---|---|
+| Content | `site/content.py` | Business name, phone, email, address, hours, services, cities, blog posts, photo IDs, form key. **Almost every change happens here.** |
+| Layout | `site/build.py` | Turns the content into HTML pages, schema, sitemap and robots.txt. Also holds `STAGING_URL` and `PROD_URL`. |
+| Styles and JS | `site/assets/` | CSS, `main.js`, favicon. |
+| Build output | `site/docs/` | Generated. Never edit or commit it (it is in `.gitignore`). |
+| Redirects | `functions/_middleware.js` | Sends the bare domain and the pages.dev address to `www`. |
+| Backup host | `.github/workflows/pages.yml` | Publishes the bare domain on GitHub Pages and forwards visitors to `www`. |
+
+Build commands:
+
+```bash
+python3 site/build.py          # staging build: noindex, robots blocked, yellow STAGING bar
+python3 site/build.py --prod   # live build: indexable, sitemap points at PROD_URL
+```
+
+The build prints `WARNING: placeholders still set: ...` while `FORM_KEY` or `ROC_LICENSE` are empty,
+and refuses a `--prod` build while the phone, email or domain are still placeholders.
+
+---
+
+## 2. The golden rule: branch, PR, preview, OK, merge
+
+**A push to `main` is a live deploy** (Cloudflare Pages for `www`, GitHub Pages for the bare domain).
+So nothing goes straight to `main`.
+
+1. Create a branch, e.g. `photos-service-cards` or `form-key`.
+2. Make the change, then run `python3 site/build.py --prod` locally to make sure it builds with no errors.
+3. Open a pull request. Cloudflare Pages comments on the PR with a **preview link**: use the
+   **Branch Preview URL** (`https://<branch-name>.<project>.pages.dev`), which updates with every push.
+4. **Always** send the owner the PR link **and** the preview link. Check the changed pages on the preview, on mobile too.
+5. **Merge only after the owner says OK.** Merging deploys to the live site within a couple of minutes.
+6. After merge, check the live page and hard refresh (or open in a private window) to beat the cache.
+
+---
+
+## 3. Building a new site from this template
+
+**Order for a new site (the owner's rule):**
+
+1. **GitHub first.** Build the site and push it to its own private GitHub repo. If there's no NAP yet,
+   use placeholders (below). The owner gets a preview to send to Mike for review (step 10).
+   **Do not connect Cloudflare yet.**
+2. **NAP arrives.** Put the real name, address, phone (and email) into `content.py` and push.
+3. **Then connect Cloudflare Pages** (see "Hosting setup" below) with the `--prod` build. Send the owner the
+   `pages.dev` link, then add the domain.
+
+1. **Create the repo** (private) on the account, named after the domain, e.g. `city-trade`.
+   Copy in everything from this repo except `.git` and `site/docs/`.
+2. **`site/content.py`**: replace every business detail:
+   `BRAND`, `LOGO_*`, `TRADE`, `PHONE`, `PHONE_TEL`, `EMAIL`, `HOURS`, `STREET`, `ZIP`, `CITY/STATE`,
+   `HOME_ZIPS`, `GEO`, `REGION`, `COUNTY`, then rewrite `SERVICES`, `CITIES` and `BLOG` for the new trade and area.
+   Leave `FORM_KEY = ""` until the inbox exists (see section 5).
+   **No NAP (name, address, phone) yet?** Build the site anyway with placeholders, then follow step 10:
+   - Phone: `PHONE = "(555) 555-5555"`, `PHONE_TEL = "+15555555555"`. The build flags it and **refuses a
+     `--prod` build** until the real number is in, so a site can't go live with 555. That's also why
+     Cloudflare waits until the NAP is in. (The GitHub Pages backup workflow will fail on pushes to `main`
+     until then too; that's expected.)
+   - Address: `STREET = "ADDRESS TBD"` and the city's main ZIP. The build does **not** check this one, so it
+     must be on the step 10 list.
+   - Email: `admin@<domain>` once the inbox exists; until then `info@example.com` (the build flags it).
+   - Name: use the domain-based brand (e.g. "Lake Havasu Fence"); it rarely needs a placeholder.
+3. **`site/build.py`**: set `STAGING_URL` to the Cloudflare Pages address and `PROD_URL` to `https://www.<domain>`.
+   Search the file for any wording that is specific to the old trade (e.g. "fence") and update it.
+4. **`functions/_middleware.js`**: set `CANONICAL`. Keep `REDIRECT_HOSTS` **empty** while the site lives only on
+   pages.dev; fill it in (bare domain + pages.dev address) once the real domain is live.
+5. **`.github/workflows/pages.yml`**: set `DOMAIN` to the bare domain.
+6. **`README.md`**: update the business details, hosting notes and "Still to do" list.
+7. **Photos**: pick Pexels photos (section 4).
+8. **Licensing**: check whether the state/trade requires a license number on ads (e.g. Arizona ROC).
+   If so, set `ROC_LICENSE` (or the equivalent) once a licensed renter is in place.
+9. Build with `python3 site/build.py` and click through every page before going live.
+10. **After every build, Claude's reply always starts with the preview link** so the owner can check it and send it to Mike for review:
+    - New site, **no NAP yet** (no Cloudflare): a **GitHub Pages preview** Mike can open directly:
+      `https://vegasrankandrent-alt.github.io/<repo>-preview/` (e.g. `laredo-foundation-repair-preview`).
+      How it's set up:
+      1. The source repo (`<repo>`) stays **private**.
+      2. Set `STAGING_URL` in `build.py` to the github.io preview address (so the 404 page and form redirect point
+         there), then run the **staging** build (`python3 site/build.py`: noindex, robots blocked, STAGING bar,
+         placeholders in). Switch `STAGING_URL` to the pages.dev address when Cloudflare is connected.
+      3. **Claude creates the public repo in the owner's Chrome** (the API here only makes private repos): open
+         `https://github.com/new?name=<repo>-preview&visibility=public` and press Create. Push only the built
+         `site/docs/` output to it. Then, also in Chrome (the API refuses this step): repo **Settings > Pages >
+         Deploy from a branch > `main`, `/ (root)` > Save**. GitHub Pages is free on public repos; only built HTML
+         is public, never the source. The STAGING bar on every page says it's a preview, not a live business.
+      4. Open the github.io link and check the home page, a service page, a city page and the nav links load
+         before sending it. Re-push the preview repo after every change.
+      5. Once the NAP is in and Cloudflare is connected, the `pages.dev` link replaces it; archive or delete the
+         `-preview` repo then.
+    - New site, **NAP in and Cloudflare connected**: `https://<project>.pages.dev`.
+    - Any change on a branch/PR: the **Branch Preview URL** from the Cloudflare bot comment on the PR,
+      `https://<branch-name>.<project>.pages.dev` (it always shows the branch's latest push).
+      Example: `https://add-site-sop.lake-havasu-fence.pages.dev`.
+    If any NAP detail is still a placeholder, the reply then also includes:
+    - a **list for the owner** of exactly what is still missing (phone, address, email, license number,
+      Web3Forms key) and where each one goes in `content.py`;
+    - a **draft message to Mike** the owner can copy and send, with the preview link in it. Template:
+
+      > Hi Mike, the [Brand] site is built and ready for your review:
+      > Preview: [github.io preview link]
+      > Before it can go live I still need:
+      > 1. The phone number customers should call (or a tracking number that forwards to the renter)
+      > 2. The business address to show on the site and Google (or say if it should be hidden)
+      > 3. The email address where quote requests should go
+      > 4. The [state] contractor license number, if one is needed
+      > 5. 3 real customer reviews (name or initials, town, a few sentences, star rating)
+      > Recommended domain to buy on Namecheap: [domain] ([first-year price], renews at [renewal price]).
+      > Backups if it's gone: [backup 1], [backup 2].
+      > Once I have these I'll connect Cloudflare and send the live preview link. Thanks!
+
+    Drop the lines that aren't missing. Nothing goes live until every placeholder is replaced.
+
+### Hosting setup (one time per site, only after the real NAP is in)
+
+- **Cloudflare Pages**: Create project, connect the GitHub repo, production branch `main`,
+  build command `python3 site/build.py --prod`, output directory `site/docs`. Add custom domain `www.<domain>`.
+- **GitHub Pages (backup)**: repo Settings > Pages: Source = GitHub Actions, custom domain `<domain>`, Enforce HTTPS on.
+- **DNS (Namecheap)**: `CNAME www -> <project>.pages.dev`;
+  `A @ -> 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153`.
+- After DNS is live, fill in `REDIRECT_HOSTS` in the middleware (via a PR) and submit
+  `https://www.<domain>/sitemap.xml` in Google Search Console.
+
+---
+
+## 4. Photos
+
+- Photos are free **Pexels** photos, hotlinked from images.pexels.com. Each entry in `IMG` is
+  `"key": (pexels_id, "alt text")`. The ID is the number at the end of the Pexels URL,
+  e.g. `pexels.com/photo/white-fence-8677183/` -> `8677183`.
+- Each service has an `"art"` key that picks its photo. That photo shows on the **service card**
+  (home page and services page) and on the **service page** itself. Blog posts use `"img"`.
+- To change a photo: add or edit the `IMG` entry, point the service's `"art"` at it, then PR + preview as usual.
+- The owner can send their own Pexels links; just take the ID from each link.
+- Always write real alt text that describes the photo (it helps SEO and accessibility).
+- Swap in real job photos from the renter when available (put them in `site/assets/img/` and adjust `img()`/`px()` in `build.py`).
+
+---
+
+## 5. Contact form (Web3Forms)
+
+The quote form only appears when `FORM_KEY` is set. While it is empty, every estimate box shows
+**Call** and **Email** buttons instead, so the site still works.
+
+### Turning the form on
+
+1. Make sure the site's inbox (e.g. `admin@<domain>`) receives mail.
+2. Go to **web3forms.com**, enter that inbox address and create an access key. The key arrives by email.
+3. On a branch, set `FORM_KEY = "<the key>"` in `site/content.py` and open a PR.
+   (The key is public by design; it sits in the page HTML.)
+
+### Testing the form (required before merging)
+
+1. Open the PR's pages.dev preview and go to **/contact/**. Confirm the form shows name, phone,
+   service, city and project fields (not just call/email buttons).
+2. Submit **one** real test: name `TEST - please ignore`, a real phone number, any service and city.
+3. Confirm:
+   - the browser lands on the **/thank-you/** page (on the live domain, since the redirect uses `PROD_URL`);
+   - the email **"New estimate request - <Brand>"** arrives in the inbox within a few minutes (check spam too);
+   - every field you filled in is in the email.
+4. Try submitting with a required field empty: the browser should block it.
+5. Note the result on the PR, get the owner's OK, merge, then repeat one test on the live site.
+6. Re-test the form any time the form code, the inbox or the key changes, and after the site is rented
+   (form email should forward to the renter, or the renter's inbox gets its own key).
+
+Spam protection: a hidden `botcheck` honeypot field is already in the form.
+
+---
+
+## 6. Domain recommendation
+
+Every new-site handover includes a **recommended domain for Mike to buy on Namecheap** (Mike buys it;
+Claude never purchases). It goes in the draft message to Mike (section 3, step 10).
+
+1. **Pick names** in this order of preference:
+   - exact match `<city><trade>.com` (e.g. `lakehavasufence.com`), then
+   - `<trade><city>.com`, `<city><trade>pros.com`, `<city><trade>co.com`, or with the state (`<city><trade>az.com`).
+   - **.com only.** No hyphens, no numbers, short, easy to say on the phone. No brand or trademark names.
+2. **Check each one on Namecheap's domain search** (namecheap.com, in the browser). Only recommend a name that is:
+   - **available** to register now (not "Make offer", not an aftermarket listing, not already registered);
+   - **not marked Premium**, at a normal .com price (roughly $15 or less the first year). Note both the
+     **first-year price and the renewal price** Namecheap shows, since promos can renew higher.
+3. Give **one recommended domain plus 2 available backups**, with prices, and the date checked
+   (availability can change before Mike buys).
+4. After Mike buys it: set `PROD_URL`, `CANONICAL`, the workflow `DOMAIN`, then DNS per "Hosting setup".
+
+If the exact-match .com is taken, say who holds it if WHOIS shows anything useful (e.g. registered but no site),
+in case it's worth asking about, but still recommend an available backup.
+
+---
+
+## 7. Reviews
+
+Every site gets a **reviews section with room for 3 reviews**. They must be **real reviews from real customers**.
+
+- **Never write made-up reviews**, even as placeholders. Fake reviews mislead homeowners, break FTC rules
+  (the FTC's 2024 rule on fake reviews allows civil penalties), and get sites and Google listings penalized.
+- **No reviews yet:** the reviews section stays hidden. The "why choose us" / trust block (free estimates,
+  written quotes, hours, etc.) fills that spot, using only true statements.
+- **Getting reviews:** the draft message to Mike (section 3, step 10) asks for 3 real customer reviews:
+  name or initials, town, a few sentences and the star rating, with the customer's OK to post them.
+  Reviews copied from the business's Google profile are fine with the business's permission; link to the profile.
+- **Where they go:** `REVIEWS` in `site/content.py`, as `(name, town, stars, text)`. The section renders
+  only when the list has entries. (Template to-do: this list and section aren't in `build.py` yet;
+  add them on the next site build.)
+- **Schema:** don't add `AggregateRating`/`Review` schema for reviews the business shows about itself;
+  Google ignores self-serving review stars for local businesses and it can trigger a manual action.
+
+---
+
+## 8. SEO standards
+
+What the template already does on every page (keep it that way on every new site):
+
+- **Unique `<title>` and meta description** per page, with the service + city keyword
+  (e.g. "Fence Installation Lake Havasu City AZ | Free Estimates"), title under ~60 characters,
+  description under ~155.
+- **One H1 per page** that matches the page's keyword; H2s for sections.
+- **Canonical URL**, Open Graph tags, and `index, follow` on the live build (`noindex` on staging and the
+  thank-you page).
+- **Schema (JSON-LD):** LocalBusiness with NAP, hours, geo and map; BreadcrumbList; FAQPage on pages with FAQs.
+- **Page structure:** one page per service, one page per nearby city, a services hub, a service-areas hub,
+  and blog posts that link back to service pages (internal links with descriptive anchor text).
+- **NAP identical everywhere:** header, footer, contact page, schema and the Google Business Profile.
+- **Images:** descriptive alt text, width/height set, lazy loading below the fold, responsive `srcset`.
+- **`sitemap.xml` and `robots.txt`** generated on every build; submit the sitemap in Google Search Console at launch.
+- **Fast and mobile-first:** static HTML, no heavy scripts; check every new site on a phone.
+
+Content rules for new sites:
+
+- Write for the local area: real neighborhoods, ZIPs, climate and local issues (e.g. desert heat, monsoon wind),
+  not generic text. No copy-pasted text between sites.
+- Each service page: ~400+ words, a "signs you need it" list, what's included, and 3 FAQs.
+- Each city page: unique intro about that town, its ZIPs, and links to the main services.
+- At least 3 blog posts answering real local questions, each linking to 1–2 service pages.
+- Don't stuff keywords; one clear target phrase per page.
+
+---
+
+## 9. Pre-launch checklist
+
+- [ ] Real NAP in place: no 555 phone, no "ADDRESS TBD", no example.com email. Phone, email, address and hours are correct on every page (header, footer, contact page, schema).
+- [ ] Phone links dial the right number on a phone.
+- [ ] Form tested end to end (section 5), or call/email fallback is intentional.
+- [ ] License number set if the state requires it.
+- [ ] Every service and city page has a photo, title, meta description and FAQs.
+- [ ] Reviews section shows only real reviews (or is hidden); no review schema.
+- [ ] `--prod` build: no STAGING bar, robots allows crawling, sitemap uses the real domain.
+- [ ] `www` loads over HTTPS; bare domain and pages.dev forward to `www`.
+- [ ] Sitemap submitted in Google Search Console; Google Business Profile links to the site.
+
+## 10. Routine updates
+
+| Change | Edit | Then |
+|---|---|---|
+| Phone / email / hours | `site/content.py` | PR, preview, OK, merge |
+| Service or city copy | `SERVICES` / `CITIES` in `content.py` | PR, preview, OK, merge |
+| New blog post | add to `BLOG` in `content.py` | PR, preview, OK, merge |
+| Photo | `IMG` + `"art"`/`"img"` key | PR, preview, OK, merge |
+| Form key | `FORM_KEY` | PR, **form test**, OK, merge, live test |
+| Layout / design | `site/build.py`, `site/assets/` | PR, preview on mobile and desktop, OK, merge |
