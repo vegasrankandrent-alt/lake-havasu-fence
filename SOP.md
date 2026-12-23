@@ -3,6 +3,9 @@
 This is the standard flow for every local lead-gen site on this account. It is based on how
 lakehavasufence.com was built (this repo). Use this repo as the template for new sites.
 
+**Who's who:** "the owner" is the account owner who asks Claude for the work and approves merges.
+**Mike** is the reviewer the owner sends previews to.
+
 Sister repos that follow the same pattern: `norwalk-mobile-mechanic-staging`, `hesperia-handyman`.
 
 ---
@@ -39,21 +42,21 @@ So nothing goes straight to `main`.
 2. Make the change, then run `python3 site/build.py --prod` locally to make sure it builds with no errors.
 3. Open a pull request. Cloudflare Pages comments on the PR with a **preview link**: use the
    **Branch Preview URL** (`https://<branch-name>.<project>.pages.dev`), which updates with every push.
-4. **Always** send Mike the PR link **and** the preview link. Check the changed pages on the preview, on mobile too.
-5. **Merge only after Mike says OK.** Merging deploys to the live site within a couple of minutes.
+4. **Always** send the owner the PR link **and** the preview link. Check the changed pages on the preview, on mobile too.
+5. **Merge only after the owner says OK.** Merging deploys to the live site within a couple of minutes.
 6. After merge, check the live page and hard refresh (or open in a private window) to beat the cache.
 
 ---
 
 ## 3. Building a new site from this template
 
-**Order for a new site (Mike's rule):**
+**Order for a new site (the owner's rule):**
 
 1. **GitHub first.** Build the site and push it to its own private GitHub repo. If there's no NAP yet,
-   use placeholders (below). Mike reviews the site from a private preview (step 10).
+   use placeholders (below). The owner gets a preview to send to Mike for review (step 10).
    **Do not connect Cloudflare yet.**
 2. **NAP arrives.** Put the real name, address, phone (and email) into `content.py` and push.
-3. **Then connect Cloudflare Pages** (see "Hosting setup" below) with the `--prod` build. Send Mike the
+3. **Then connect Cloudflare Pages** (see "Hosting setup" below) with the `--prod` build. Send the owner the
    `pages.dev` link, then add the domain.
 
 1. **Create the repo** (private) on the account, named after the domain, e.g. `city-trade`.
@@ -81,26 +84,29 @@ So nothing goes straight to `main`.
 8. **Licensing**: check whether the state/trade requires a license number on ads (e.g. Arizona ROC).
    If so, set `ROC_LICENSE` (or the equivalent) once a licensed renter is in place.
 9. Build with `python3 site/build.py` and click through every page before going live.
-10. **After every build, Claude's reply always starts with the preview link** so Mike can click through the site:
+10. **After every build, Claude's reply always starts with the preview link** so the owner can check it and send it to Mike for review:
     - New site, **no NAP yet** (no Cloudflare): the GitHub repo link, plus a clickable preview. Because the
       repo is private, GitHub Pages can't host it without a paid plan, so the preview is a **private Claude
-      artifact** of the staging build (only Mike can open it).
+      artifact** of the staging build. It starts private: **the owner must share it** (Share button on the
+      artifact) before Mike can open it.
     - New site, **NAP in and Cloudflare connected**: `https://<project>.pages.dev`.
     - Any change on a branch/PR: the **Branch Preview URL** from the Cloudflare bot comment on the PR,
       `https://<branch-name>.<project>.pages.dev` (it always shows the branch's latest push).
       Example: `https://add-site-sop.lake-havasu-fence.pages.dev`.
     If any NAP detail is still a placeholder, the reply then also includes:
-    - a **reminder list for Mike** of exactly what is still missing (phone, address, email, license number,
+    - a **list for the owner** of exactly what is still missing (phone, address, email, license number,
       Web3Forms key) and where each one goes in `content.py`;
-    - a **draft message** Mike can copy and send to whoever supplies those details (the renter or business
-      owner). Template:
+    - a **draft message to Mike** the owner can copy and send, with the preview link in it. Template:
 
-      > Hi [name], the [Brand] website is built and ready to go live. To finish it I just need:
-      > 1. The phone number customers should call (or I'll set up a tracking number that forwards to you)
-      > 2. The business address to show on the site and Google (or tell me if you prefer it hidden)
+      > Hi Mike, the [Brand] site is built and ready for your review:
+      > Preview: [preview link]
+      > Repo: [GitHub repo link]
+      > Before it can go live I still need:
+      > 1. The phone number customers should call (or a tracking number that forwards to the renter)
+      > 2. The business address to show on the site and Google (or say if it should be hidden)
       > 3. The email address where quote requests should go
-      > 4. Your [state] contractor license number, if you have one
-      > Once I have these, the site goes live the same day. Thanks!
+      > 4. The [state] contractor license number, if one is needed
+      > Once I have these I'll connect Cloudflare and send the live preview link. Thanks!
 
     Drop the lines that aren't missing. Nothing goes live until every placeholder is replaced.
 
@@ -124,7 +130,7 @@ So nothing goes straight to `main`.
 - Each service has an `"art"` key that picks its photo. That photo shows on the **service card**
   (home page and services page) and on the **service page** itself. Blog posts use `"img"`.
 - To change a photo: add or edit the `IMG` entry, point the service's `"art"` at it, then PR + preview as usual.
-- Mike can send his own Pexels links; just take the ID from each link.
+- The owner can send their own Pexels links; just take the ID from each link.
 - Always write real alt text that describes the photo (it helps SEO and accessibility).
 - Swap in real job photos from the renter when available (put them in `site/assets/img/` and adjust `img()`/`px()` in `build.py`).
 
@@ -152,7 +158,7 @@ The quote form only appears when `FORM_KEY` is set. While it is empty, every est
    - the email **"New estimate request - <Brand>"** arrives in the inbox within a few minutes (check spam too);
    - every field you filled in is in the email.
 4. Try submitting with a required field empty: the browser should block it.
-5. Note the result on the PR, get Mike's OK, merge, then repeat one test on the live site.
+5. Note the result on the PR, get the owner's OK, merge, then repeat one test on the live site.
 6. Re-test the form any time the form code, the inbox or the key changes, and after the site is rented
    (form email should forward to the renter, or the renter's inbox gets its own key).
 
