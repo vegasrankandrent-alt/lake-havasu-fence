@@ -47,6 +47,15 @@ So nothing goes straight to `main`.
 
 ## 3. Building a new site from this template
 
+**Order for a new site (Mike's rule):**
+
+1. **GitHub first.** Build the site and push it to its own private GitHub repo. If there's no NAP yet,
+   use placeholders (below). Mike reviews the site from a private preview (step 10).
+   **Do not connect Cloudflare yet.**
+2. **NAP arrives.** Put the real name, address, phone (and email) into `content.py` and push.
+3. **Then connect Cloudflare Pages** (see "Hosting setup" below) with the `--prod` build. Send Mike the
+   `pages.dev` link, then add the domain.
+
 1. **Create the repo** (private) on the account, named after the domain, e.g. `city-trade`.
    Copy in everything from this repo except `.git` and `site/docs/`.
 2. **`site/content.py`**: replace every business detail:
@@ -55,9 +64,9 @@ So nothing goes straight to `main`.
    Leave `FORM_KEY = ""` until the inbox exists (see section 5).
    **No NAP (name, address, phone) yet?** Build the site anyway with placeholders, then follow step 10:
    - Phone: `PHONE = "(555) 555-5555"`, `PHONE_TEL = "+15555555555"`. The build flags it and **refuses a
-     `--prod` build** until the real number is in, so a site can't go live with 555. While it's in, set the
-     Cloudflare Pages build command to `python3 site/build.py` (staging, noindex), or every Cloudflare build
-     fails. Switch it to `--prod` once the real number is set.
+     `--prod` build** until the real number is in, so a site can't go live with 555. That's also why
+     Cloudflare waits until the NAP is in. (The GitHub Pages backup workflow will fail on pushes to `main`
+     until then too; that's expected.)
    - Address: `STREET = "ADDRESS TBD"` and the city's main ZIP. The build does **not** check this one, so it
      must be on the step 10 list.
    - Email: `admin@<domain>` once the inbox exists; until then `info@example.com` (the build flags it).
@@ -73,7 +82,10 @@ So nothing goes straight to `main`.
    If so, set `ROC_LICENSE` (or the equivalent) once a licensed renter is in place.
 9. Build with `python3 site/build.py` and click through every page before going live.
 10. **After every build, Claude's reply always starts with the preview link** so Mike can click through the site:
-    - New site, before the domain is live: `https://<project>.pages.dev` (the Cloudflare Pages project address).
+    - New site, **no NAP yet** (no Cloudflare): the GitHub repo link, plus a clickable preview. Because the
+      repo is private, GitHub Pages can't host it without a paid plan, so the preview is a **private Claude
+      artifact** of the staging build (only Mike can open it).
+    - New site, **NAP in and Cloudflare connected**: `https://<project>.pages.dev`.
     - Any change on a branch/PR: the **Branch Preview URL** from the Cloudflare bot comment on the PR,
       `https://<branch-name>.<project>.pages.dev` (it always shows the branch's latest push).
       Example: `https://add-site-sop.lake-havasu-fence.pages.dev`.
@@ -92,7 +104,7 @@ So nothing goes straight to `main`.
 
     Drop the lines that aren't missing. Nothing goes live until every placeholder is replaced.
 
-### Hosting setup (one time per site)
+### Hosting setup (one time per site, only after the real NAP is in)
 
 - **Cloudflare Pages**: Create project, connect the GitHub repo, production branch `main`,
   build command `python3 site/build.py --prod`, output directory `site/docs`. Add custom domain `www.<domain>`.
