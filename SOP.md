@@ -53,6 +53,9 @@ So nothing goes straight to `main`.
    `BRAND`, `LOGO_*`, `TRADE`, `PHONE`, `PHONE_TEL`, `EMAIL`, `HOURS`, `STREET`, `ZIP`, `CITY/STATE`,
    `HOME_ZIPS`, `GEO`, `REGION`, `COUNTY`, then rewrite `SERVICES`, `CITIES` and `BLOG` for the new trade and area.
    Leave `FORM_KEY = ""` until the inbox exists (see section 5).
+   **No phone number yet?** Use the placeholder `PHONE = "(555) 555-5555"` and `PHONE_TEL = "+15555555555"`
+   so the site can still be built and previewed. The build flags it as a placeholder and **refuses a
+   `--prod` build** until the real call-tracking number is in, so a site can't go live with 555.
 3. **`site/build.py`**: set `STAGING_URL` to the Cloudflare Pages address and `PROD_URL` to `https://www.<domain>`.
    Search the file for any wording that is specific to the old trade (e.g. "fence") and update it.
 4. **`functions/_middleware.js`**: set `CANONICAL`. Keep `REDIRECT_HOSTS` **empty** while the site lives only on
@@ -122,7 +125,7 @@ Spam protection: a hidden `botcheck` honeypot field is already in the form.
 
 ## 6. Pre-launch checklist
 
-- [ ] Phone, email, address and hours are correct on every page (header, footer, contact page, schema).
+- [ ] Real phone number in place (no 555 placeholder). Phone, email, address and hours are correct on every page (header, footer, contact page, schema).
 - [ ] Phone links dial the right number on a phone.
 - [ ] Form tested end to end (section 5), or call/email fallback is intentional.
 - [ ] License number set if the state requires it.
