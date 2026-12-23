@@ -56,6 +56,8 @@ So nothing goes straight to `main`.
    **No phone number yet?** Use the placeholder `PHONE = "(555) 555-5555"` and `PHONE_TEL = "+15555555555"`
    so the site can still be built and previewed. The build flags it as a placeholder and **refuses a
    `--prod` build** until the real call-tracking number is in, so a site can't go live with 555.
+   While the placeholder is in, set the Cloudflare Pages build command to `python3 site/build.py`
+   (staging, noindex), or every Cloudflare build fails. Switch it to `--prod` once the real number is set.
 3. **`site/build.py`**: set `STAGING_URL` to the Cloudflare Pages address and `PROD_URL` to `https://www.<domain>`.
    Search the file for any wording that is specific to the old trade (e.g. "fence") and update it.
 4. **`functions/_middleware.js`**: set `CANONICAL`. Keep `REDIRECT_HOSTS` **empty** while the site lives only on
