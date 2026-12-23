@@ -85,10 +85,20 @@ So nothing goes straight to `main`.
    If so, set `ROC_LICENSE` (or the equivalent) once a licensed renter is in place.
 9. Build with `python3 site/build.py` and click through every page before going live.
 10. **After every build, Claude's reply always starts with the preview link** so the owner can check it and send it to Mike for review:
-    - New site, **no NAP yet** (no Cloudflare): the GitHub repo link, plus a clickable preview. Because the
-      repo is private, GitHub Pages can't host it without a paid plan, so the preview is a **private Claude
-      artifact** of the staging build. It starts private: **the owner must share it** (Share button on the
-      artifact) before Mike can open it.
+    - New site, **no NAP yet** (no Cloudflare): a **GitHub Pages preview** Mike can open directly:
+      `https://vegasrankandrent-alt.github.io/<repo>-preview/` (e.g. `laredo-foundation-repair-preview`).
+      How it's set up:
+      1. The source repo (`<repo>`) stays **private**.
+      2. Set `STAGING_URL` in `build.py` to the github.io preview address (so the 404 page and form redirect point
+         there), then run the **staging** build (`python3 site/build.py`: noindex, robots blocked, STAGING bar,
+         placeholders in). Switch `STAGING_URL` to the pages.dev address when Cloudflare is connected.
+      3. Push only the built `site/docs/` output to a separate **public** repo named `<repo>-preview`, and turn on
+         GitHub Pages for it (Settings > Pages, deploy from the `main` branch, root folder). GitHub Pages is free on
+         public repos; only built HTML is public, never the source.
+      4. Open the github.io link and check the home page, a service page, a city page and the nav links load
+         before sending it. Re-push the preview repo after every change.
+      5. Once the NAP is in and Cloudflare is connected, the `pages.dev` link replaces it; archive or delete the
+         `-preview` repo then.
     - New site, **NAP in and Cloudflare connected**: `https://<project>.pages.dev`.
     - Any change on a branch/PR: the **Branch Preview URL** from the Cloudflare bot comment on the PR,
       `https://<branch-name>.<project>.pages.dev` (it always shows the branch's latest push).
@@ -99,8 +109,7 @@ So nothing goes straight to `main`.
     - a **draft message to Mike** the owner can copy and send, with the preview link in it. Template:
 
       > Hi Mike, the [Brand] site is built and ready for your review:
-      > Preview: [preview link]
-      > Repo: [GitHub repo link]
+      > Preview: [github.io preview link]
       > Before it can go live I still need:
       > 1. The phone number customers should call (or a tracking number that forwards to the renter)
       > 2. The business address to show on the site and Google (or say if it should be hidden)
