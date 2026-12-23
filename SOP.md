@@ -107,6 +107,8 @@ So nothing goes straight to `main`.
       > 3. The email address where quote requests should go
       > 4. The [state] contractor license number, if one is needed
       > 5. 3 real customer reviews (name or initials, town, a few sentences, star rating)
+      > Recommended domain to buy on Namecheap: [domain] ([first-year price], renews at [renewal price]).
+      > Backups if it's gone: [backup 1], [backup 2].
       > Once I have these I'll connect Cloudflare and send the live preview link. Thanks!
 
     Drop the lines that aren't missing. Nothing goes live until every placeholder is replaced.
@@ -167,7 +169,29 @@ Spam protection: a hidden `botcheck` honeypot field is already in the form.
 
 ---
 
-## 6. Reviews
+## 6. Domain recommendation
+
+Every new-site handover includes a **recommended domain for Mike to buy on Namecheap** (Mike buys it;
+Claude never purchases). It goes in the draft message to Mike (section 3, step 10).
+
+1. **Pick names** in this order of preference:
+   - exact match `<city><trade>.com` (e.g. `lakehavasufence.com`), then
+   - `<trade><city>.com`, `<city><trade>pros.com`, `<city><trade>co.com`, or with the state (`<city><trade>az.com`).
+   - **.com only.** No hyphens, no numbers, short, easy to say on the phone. No brand or trademark names.
+2. **Check each one on Namecheap's domain search** (namecheap.com, in the browser). Only recommend a name that is:
+   - **available** to register now (not "Make offer", not an aftermarket listing, not already registered);
+   - **not marked Premium**, at a normal .com price (roughly $15 or less the first year). Note both the
+     **first-year price and the renewal price** Namecheap shows, since promos can renew higher.
+3. Give **one recommended domain plus 2 available backups**, with prices, and the date checked
+   (availability can change before Mike buys).
+4. After Mike buys it: set `PROD_URL`, `CANONICAL`, the workflow `DOMAIN`, then DNS per "Hosting setup".
+
+If the exact-match .com is taken, say who holds it if WHOIS shows anything useful (e.g. registered but no site),
+in case it's worth asking about, but still recommend an available backup.
+
+---
+
+## 7. Reviews
 
 Every site gets a **reviews section with room for 3 reviews**. They must be **real reviews from real customers**.
 
@@ -186,7 +210,7 @@ Every site gets a **reviews section with room for 3 reviews**. They must be **re
 
 ---
 
-## 7. SEO standards
+## 8. SEO standards
 
 What the template already does on every page (keep it that way on every new site):
 
@@ -215,7 +239,7 @@ Content rules for new sites:
 
 ---
 
-## 8. Pre-launch checklist
+## 9. Pre-launch checklist
 
 - [ ] Real NAP in place: no 555 phone, no "ADDRESS TBD", no example.com email. Phone, email, address and hours are correct on every page (header, footer, contact page, schema).
 - [ ] Phone links dial the right number on a phone.
@@ -227,7 +251,7 @@ Content rules for new sites:
 - [ ] `www` loads over HTTPS; bare domain and pages.dev forward to `www`.
 - [ ] Sitemap submitted in Google Search Console; Google Business Profile links to the site.
 
-## 9. Routine updates
+## 10. Routine updates
 
 | Change | Edit | Then |
 |---|---|---|
