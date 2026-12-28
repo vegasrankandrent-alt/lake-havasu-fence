@@ -145,7 +145,8 @@ GitHub repo `<repo>` (the code) -> Cloudflare Pages builds it on every push to `
   - Lake Havasu only (public repo): `A @ -> 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153`
     to the GitHub Pages backup, with repo Settings > Pages: Source = GitHub Actions, custom domain `<domain>`,
     Enforce HTTPS on.
-- **Always test the email once the live site is up** (owner's rule, 2026-12-28). On `https://www.<domain>`,
+- **Always test the email once the live site is up** (owner's rule, 2026-12-28). First confirm the site's
+  inbox receives mail (section 5, step 1). Then, on `https://www.<domain>`,
   send one real quote request (name "TEST - please ignore") and confirm: the thank-you page loads on the live
   domain, and the "New estimate request" email arrives in the site's inbox (check spam) with every field filled in.
   Report the result to the owner. If the email doesn't arrive, the site isn't done.
@@ -183,7 +184,11 @@ A call/email box on its own is not acceptable, even on a preview with no NAP yet
 
 ### Turning the form on
 
-1. Make sure the site's inbox (e.g. `admin@<domain>`) receives mail.
+1. **First, make sure the site's inbox (e.g. `admin@<domain>`) can actually receive mail.** A new domain has
+   no mailbox or forwarder, so the Web3Forms key (and every lead) would never arrive. In Namecheap:
+   Domain List > the domain > **Manage > Domain tab > Redirect Email**. Check there's a forwarder for
+   `admin@<domain>`; if not, add one to the inbox the owner names (ask; never guess the destination).
+   Then send a plain test email to `admin@<domain>` and confirm it arrives before requesting the key.
 2. Go to **web3forms.com**, enter that inbox address and create an access key. The key arrives by email.
 3. On a branch, set `FORM_KEY = "<the key>"` in `site/content.py` and open a PR.
    (The key is public by design; it sits in the page HTML.)
