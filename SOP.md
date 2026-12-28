@@ -127,6 +127,10 @@ So nothing goes straight to `main`.
 
 ### Hosting setup (one time per site, only after the real NAP is in)
 
+**Every site is hosted on GitHub + Cloudflare** (owner's rule, 2026-12-28):
+GitHub repo `<repo>` (the code) -> Cloudflare Pages builds it on every push to `main` -> live at
+`https://www.<domain>` via Namecheap DNS. Claude does all three steps below at launch.
+
 - **Cloudflare Pages**: Create project, connect the GitHub repo, production branch `main`,
   build command `python3 site/build.py --prod`, output directory `site/docs`. Add custom domain `www.<domain>`.
 - **DNS (Namecheap): Claude always does this itself at launch**, in the owner's Chrome (owner's rule,
