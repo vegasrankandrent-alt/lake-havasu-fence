@@ -50,6 +50,16 @@ So nothing goes straight to `main`.
 
 ## 3. Building a new site from this template
 
+**Step 0, before anything else: license check, reported to the owner first.**
+Before a city is picked, a domain is recommended or anything is built, look up whether that state requires a
+contractor license or registration number on the website/ads for that trade (from the state licensing board),
+and **tell the owner the answer upfront**, with the source:
+- **Required** (so far: CA, OR, WA, NV, and AZ for licensed trades): the site can be built as a preview, but it
+  **can't go live** without a licensed renter's number. Say this before the owner buys a domain.
+- **Not required** (so far: TX foundation repair; CO, NC, VA as far as checked): no number needed, go ahead.
+- **Unclear** (so far: MT, NM): say it's unclear and what's missing before going further.
+State findings are kept in Claude's project notes (market-research.md); re-check, rules change.
+
 **Order for a new site (the owner's rule):**
 
 1. **GitHub first.** Build the site and push it to its own private GitHub repo. If there's no NAP yet,
@@ -82,10 +92,9 @@ So nothing goes straight to `main`.
    free GitHub plan doesn't host Pages from private repos). The bare domain uses a Namecheap redirect instead.
 6. **`README.md`**: update the business details, hosting notes and "Still to do" list.
 7. **Photos**: pick Pexels photos (section 4).
-8. **Licensing (check per site, every time)**: look up whether *this state* requires a contractor license
-   number in advertising for *this trade*, from the state licensing board's own site, and note the source.
+8. **Licensing**: already checked in step 0 (above) and reported to the owner before the build. Apply it here:
    - **No number required** (e.g. Texas foundation repair): launch without one and don't ask for it.
-   - **Number required** (so far: Arizona ROC, California CSLB, Oregon CCB, Washington L&I): the site
+   - **Number required** (see step 0): the site
      **stays a preview** until a licensed renter's number is in `ROC_LICENSE` (or the equivalent). Ask for it in
      the draft message to Mike. Being a rank-and-rent site doesn't change this: the ad is for a contractor, so
      the state's advertising rule still applies.
