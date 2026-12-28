@@ -19,7 +19,7 @@ Sister repos that follow the same pattern: `norwalk-mobile-mechanic-staging`, `h
 | Styles and JS | `site/assets/` | CSS, `main.js`, favicon. |
 | Build output | `site/docs/` | Generated. Never edit or commit it (it is in `.gitignore`). |
 | Redirects | `functions/_middleware.js` | Sends the bare domain and the pages.dev address to `www`. |
-| Backup host | `.github/workflows/pages.yml` | Publishes the bare domain on GitHub Pages and forwards visitors to `www`. |
+| Backup host | `.github/workflows/pages.yml` | Lake Havasu only: publishes the bare domain on GitHub Pages and forwards to `www`. New sites delete it (section 3). |
 
 Build commands:
 
@@ -78,7 +78,9 @@ So nothing goes straight to `main`.
    Search the file for any wording that is specific to the old trade (e.g. "fence") and update it.
 4. **`functions/_middleware.js`**: set `CANONICAL`. Keep `REDIRECT_HOSTS` **empty** while the site lives only on
    pages.dev; fill it in (bare domain + pages.dev address) once the real domain is live.
-5. **`.github/workflows/pages.yml`**: set `DOMAIN` to the bare domain.
+5. **`.github/workflows/pages.yml`**: **delete it** for new sites. It's the GitHub Pages backup for the bare
+   domain, which only works on a public repo (Lake Havasu's repo is public; new source repos are private, and the
+   free GitHub plan doesn't host Pages from private repos). The bare domain uses a Namecheap redirect instead.
 6. **`README.md`**: update the business details, hosting notes and "Still to do" list.
 7. **Photos**: pick Pexels photos (section 4).
 8. **Licensing**: check whether the state/trade requires a license number on ads (e.g. Arizona ROC).
@@ -128,9 +130,14 @@ So nothing goes straight to `main`.
 
 - **Cloudflare Pages**: Create project, connect the GitHub repo, production branch `main`,
   build command `python3 site/build.py --prod`, output directory `site/docs`. Add custom domain `www.<domain>`.
-- **GitHub Pages (backup)**: repo Settings > Pages: Source = GitHub Actions, custom domain `<domain>`, Enforce HTTPS on.
-- **DNS (Namecheap)**: `CNAME www -> <project>.pages.dev`;
-  `A @ -> 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153`.
+- **DNS (Namecheap)**, Advanced DNS for the domain:
+  - `CNAME www -> <project>.pages.dev`
+  - Bare domain: a **URL Redirect Record**, host `@`, to `https://www.<domain>`, type **Permanent (301)**.
+    (Not tested end to end yet: once a domain is pointed, check that both `http://<domain>` and
+    `https://<domain>` land on `https://www.<domain>`, and note the result here.)
+  - Lake Havasu only (public repo): `A @ -> 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153`
+    to the GitHub Pages backup, with repo Settings > Pages: Source = GitHub Actions, custom domain `<domain>`,
+    Enforce HTTPS on.
 - After DNS is live, fill in `REDIRECT_HOSTS` in the middleware (via a PR) and submit
   `https://www.<domain>/sitemap.xml` in Google Search Console.
 
@@ -203,7 +210,7 @@ Claude never purchases). It goes in the draft message to Mike (section 3, step 1
      **first-year price and the renewal price** Namecheap shows, since promos can renew higher.
 3. Give **one recommended domain plus 2 available backups**, with prices, and the date checked
    (availability can change before Mike buys).
-4. After Mike buys it: set `PROD_URL`, `CANONICAL`, the workflow `DOMAIN`, then DNS per "Hosting setup".
+4. After Mike buys it: set `PROD_URL` and `CANONICAL`, then DNS per "Hosting setup".
 
 If the exact-match .com is taken, say who holds it if WHOIS shows anything useful (e.g. registered but no site),
 in case it's worth asking about, but still recommend an available backup.
