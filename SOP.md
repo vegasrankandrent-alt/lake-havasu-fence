@@ -129,7 +129,10 @@ So nothing goes straight to `main`.
 
 - **Cloudflare Pages**: Create project, connect the GitHub repo, production branch `main`,
   build command `python3 site/build.py --prod`, output directory `site/docs`. Add custom domain `www.<domain>`.
-- **DNS (Namecheap)**, Advanced DNS for the domain:
+- **DNS (Namecheap): Claude always does this itself at launch**, in the owner's Chrome (owner's rule,
+  2026-12-28). Namecheap > Domain List > the domain > **Manage > Advanced DNS**. Check that the domain is in
+  the signed-in Namecheap account first; if it isn't, ask the owner which account it's in. Remove the
+  default parking records (CNAME www -> parkingpage, URL Redirect @), then add:
   - `CNAME www -> <project>.pages.dev`
   - Bare domain: a **URL Redirect Record**, host `@`, to `https://www.<domain>`, type **Permanent (301)**.
     (Not tested end to end yet: once a domain is pointed, check that both `http://<domain>` and
