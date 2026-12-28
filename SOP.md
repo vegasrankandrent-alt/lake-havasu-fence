@@ -156,7 +156,7 @@ GitHub repo `<repo>` (the code) -> Cloudflare Pages builds it on every push to `
   domain, and the "New estimate request" email arrives in the site's inbox (check spam) with every field filled in.
   Report the result to the owner. If the email doesn't arrive, the site isn't done.
 - **Last step: update the masterlist** (owner's rule, 2026-12-28), only after the live form test passes.
-  Sheet: https://docs.google.com/spreadsheets/d/1wVycKxOU6YJ4xgYdUOqEimEk3xkZ9YkmjC3ySMGtZrI/edit (Sheet1).
+  Sheet: the masterlist (link in Claude's private project notes; not written here because this repo is public).
   Find the site's **existing row** (match Name / City / State; don't add a duplicate) and fill in what's known:
   Site (`https://www.<domain>`), Phone Number, Email Forms (the inbox the form sends to), Address, and
   **Status = "Published"**. Fill GBP, GBP Link, # of Reviews, BL Spreadsheet, GSC Status, Sitemap and
