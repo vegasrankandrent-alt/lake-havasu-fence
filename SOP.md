@@ -198,7 +198,8 @@ A call/email box on its own is not acceptable, even on a preview with no NAP yet
 1. **First, make sure the site's inbox (e.g. `admin@<domain>`) can actually receive mail.** A new domain has
    no mailbox or forwarder, so the Web3Forms key (and every lead) would never arrive. In Namecheap:
    Domain List > the domain > **Manage > Domain tab > Redirect Email**. Check there's a forwarder for
-   `admin@<domain>`; if not, add one to the inbox the owner names (ask; never guess the destination).
+   `admin@<domain>`; if not, add one: **always forward `admin@<domain>` to the owner's own inbox** (owner's rule,
+   2026-12-28; the address is in Claude's project notes, not written here because this repo is public).
    Then send a plain test email to `admin@<domain>` and confirm it arrives before requesting the key.
 2. Go to **web3forms.com**, enter that inbox address and create an access key. The key arrives by email.
 3. On a branch, set `FORM_KEY = "<the key>"` in `site/content.py` and open a PR.
