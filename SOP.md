@@ -145,6 +145,10 @@ GitHub repo `<repo>` (the code) -> Cloudflare Pages builds it on every push to `
   - Lake Havasu only (public repo): `A @ -> 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153`
     to the GitHub Pages backup, with repo Settings > Pages: Source = GitHub Actions, custom domain `<domain>`,
     Enforce HTTPS on.
+- **Always test the email once the live site is up** (owner's rule, 2026-12-28). On `https://www.<domain>`,
+  send one real quote request (name "TEST - please ignore") and confirm: the thank-you page loads on the live
+  domain, and the "New estimate request" email arrives in the site's inbox (check spam) with every field filled in.
+  Report the result to the owner. If the email doesn't arrive, the site isn't done.
 - After DNS is live, fill in `REDIRECT_HOSTS` in the middleware (via a PR) and submit
   `https://www.<domain>/sitemap.xml` in Google Search Console.
 
@@ -194,7 +198,8 @@ A call/email box on its own is not acceptable, even on a preview with no NAP yet
    - the email **"New estimate request - <Brand>"** arrives in the inbox within a few minutes (check spam too);
    - every field you filled in is in the email.
 4. Try submitting with a required field empty: the browser should block it.
-5. Note the result on the PR, get the owner's OK, merge, then repeat one test on the live site.
+5. Note the result on the PR, get the owner's OK, merge, then **always** repeat one test on the live site
+   (see "Hosting setup": the live email test is required after every launch).
 6. Re-test the form any time the form code, the inbox or the key changes, and after the site is rented
    (form email should forward to the renter, or the renter's inbox gets its own key).
 
@@ -277,6 +282,7 @@ Content rules for new sites:
 - [ ] Real NAP in place: no 555 phone, no "ADDRESS TBD", no example.com email. Phone, email, address and hours are correct on every page (header, footer, contact page, schema).
 - [ ] Phone links dial the right number on a phone.
 - [ ] Quote form visible on every page with an estimate box, and tested end to end (section 5).
+- [ ] After launch: test email sent from the live site and received in the inbox.
 - [ ] License number set if the state requires it.
 - [ ] Every service and city page has a photo, title, meta description and FAQs.
 - [ ] Reviews section shows only real reviews (or is hidden); no review schema.
