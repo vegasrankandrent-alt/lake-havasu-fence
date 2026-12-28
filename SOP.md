@@ -68,8 +68,7 @@ So nothing goes straight to `main`.
    **No NAP (name, address, phone) yet?** Build the site anyway with placeholders, then follow step 10:
    - Phone: `PHONE = "(555) 555-5555"`, `PHONE_TEL = "+15555555555"`. The build flags it and **refuses a
      `--prod` build** until the real number is in, so a site can't go live with 555. That's also why
-     Cloudflare waits until the NAP is in. (The GitHub Pages backup workflow will fail on pushes to `main`
-     until then too; that's expected.)
+     Cloudflare waits until the NAP is in.
    - Address: `STREET = "ADDRESS TBD"` and the city's main ZIP. The build does **not** check this one, so it
      must be on the step 10 list.
    - Email: `admin@<domain>` once the inbox exists; until then `info@example.com` (the build flags it).
