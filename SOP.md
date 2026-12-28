@@ -152,8 +152,16 @@ So nothing goes straight to `main`.
 
 ## 5. Contact form (Web3Forms)
 
-The quote form only appears when `FORM_KEY` is set. While it is empty, every estimate box shows
-**Call** and **Email** buttons instead, so the site still works.
+**Every site and every preview always shows the full Web3Forms quote form** (name, phone, service, city,
+project details, submit button) in every estimate box: home page, service pages, city pages and contact page.
+A call/email box on its own is not acceptable, even on a preview with no NAP yet.
+
+- The template's `quote_form()` in `build.py` falls back to a call/email box when `FORM_KEY` is empty.
+  For every new site, change that fallback so **the form still renders without a key**: same fields and button,
+  with a short note under the button ("Online requests open soon. For now, please call.") and the submit
+  pointed at the phone link. Once `FORM_KEY` is set, it posts to Web3Forms as normal.
+- Check the preview: open the home page and the contact page and confirm the form fields are visible before
+  sending the link.
 
 ### Turning the form on
 
@@ -254,7 +262,7 @@ Content rules for new sites:
 
 - [ ] Real NAP in place: no 555 phone, no "ADDRESS TBD", no example.com email. Phone, email, address and hours are correct on every page (header, footer, contact page, schema).
 - [ ] Phone links dial the right number on a phone.
-- [ ] Form tested end to end (section 5), or call/email fallback is intentional.
+- [ ] Quote form visible on every page with an estimate box, and tested end to end (section 5).
 - [ ] License number set if the state requires it.
 - [ ] Every service and city page has a photo, title, meta description and FAQs.
 - [ ] Reviews section shows only real reviews (or is hidden); no review schema.
