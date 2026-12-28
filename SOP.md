@@ -150,6 +150,12 @@ GitHub repo `<repo>` (the code) -> Cloudflare Pages builds it on every push to `
   send one real quote request (name "TEST - please ignore") and confirm: the thank-you page loads on the live
   domain, and the "New estimate request" email arrives in the site's inbox (check spam) with every field filled in.
   Report the result to the owner. If the email doesn't arrive, the site isn't done.
+- **Last step: update the masterlist** (owner's rule, 2026-12-28), only after the live form test passes.
+  Sheet: https://docs.google.com/spreadsheets/d/1wVycKxOU6YJ4xgYdUOqEimEk3xkZ9YkmjC3ySMGtZrI/edit (Sheet1).
+  Find the site's **existing row** (match Name / City / State; don't add a duplicate) and fill in what's known:
+  Site (`https://www.<domain>`), Phone Number, Email Forms (the inbox the form sends to), Address, and
+  **Status = "Published"**. Fill GBP, GBP Link, # of Reviews, BL Spreadsheet, GSC Status, Sitemap and
+  GSC Checked only with facts you've checked; leave them blank otherwise. Tell the owner what you changed.
 - After DNS is live, fill in `REDIRECT_HOSTS` in the middleware (via a PR) and submit
   `https://www.<domain>/sitemap.xml` in Google Search Console.
 
@@ -288,6 +294,7 @@ Content rules for new sites:
 - [ ] Phone links dial the right number on a phone.
 - [ ] Quote form visible on every page with an estimate box, and tested end to end (section 5).
 - [ ] After launch: test email sent from the live site and received in the inbox.
+- [ ] Masterlist row updated (Status = Published).
 - [ ] License number set if the state requires it.
 - [ ] Every service and city page has a photo, title, meta description and FAQs.
 - [ ] Reviews section shows only real reviews (or is hidden); no review schema.
