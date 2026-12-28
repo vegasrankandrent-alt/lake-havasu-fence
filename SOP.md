@@ -82,8 +82,13 @@ So nothing goes straight to `main`.
    free GitHub plan doesn't host Pages from private repos). The bare domain uses a Namecheap redirect instead.
 6. **`README.md`**: update the business details, hosting notes and "Still to do" list.
 7. **Photos**: pick Pexels photos (section 4).
-8. **Licensing**: check whether the state/trade requires a license number on ads (e.g. Arizona ROC).
-   If so, set `ROC_LICENSE` (or the equivalent) once a licensed renter is in place.
+8. **Licensing (check per site, every time)**: look up whether *this state* requires a contractor license
+   number in advertising for *this trade*, from the state licensing board's own site, and note the source.
+   - **No number required** (e.g. Texas foundation repair): launch without one and don't ask for it.
+   - **Number required** (so far: Arizona ROC, California CSLB, Oregon CCB, Washington L&I): the site
+     **stays a preview** until a licensed renter's number is in `ROC_LICENSE` (or the equivalent). Ask for it in
+     the draft message to Mike. Being a rank-and-rent site doesn't change this: the ad is for a contractor, so
+     the state's advertising rule still applies.
 9. Build with `python3 site/build.py` and click through every page before going live.
 10. **After every build, Claude's reply always starts with the preview link** so the owner can check it and send it to Mike for review:
     - New site, **no NAP yet** (no Cloudflare): a **GitHub Pages preview** Mike can open directly:
@@ -296,6 +301,7 @@ Content rules for new sites:
 - [ ] After launch: test email sent from the live site and received in the inbox.
 - [ ] Masterlist row updated (Status = Published).
 - [ ] License number set if the state requires it.
+- [ ] License number shown if the state requires one (section 3, step 8); otherwise none needed.
 - [ ] Every service and city page has a photo, title, meta description and FAQs.
 - [ ] Reviews section shows only real reviews (or is hidden); no review schema.
 - [ ] `--prod` build: no STAGING bar, robots allows crawling, sitemap uses the real domain.
