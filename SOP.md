@@ -176,7 +176,7 @@ GitHub repo `<repo>` (the code) -> Cloudflare Pages builds it on every push to `
   send one real quote request (name "TEST - please ignore") and confirm: the thank-you page loads on the live
   domain, the submission shows in the Web3Forms **Submissions** tab, and the owner confirms the "New estimate
   request" email reached their inbox (check spam) with every field filled in. Report the result to the owner. If the email doesn't arrive, the site isn't done.
-- **Google Search Console + sitemap, after every launch** (owner's rule, 2026-12-29), in the owner's Chrome,
+- **Google Search Console + sitemap: REQUIRED for every site, after every launch** (owner's rule, 2026-12-29), in the owner's Chrome,
   once the live form test passes and before the masterlist:
   1. Search Console > Add property > **Domain** (`<domain>`). Copy the TXT verification record and add it in
      Namecheap Advanced DNS (host `@`, type TXT), then press Verify (DNS can take a few minutes).
@@ -334,7 +334,7 @@ Content rules for new sites:
 - [ ] Phone links dial the right number on a phone.
 - [ ] Quote form visible on every page with an estimate box, and tested end to end (section 5).
 - [ ] After launch: test email sent from the live site and received in the inbox.
-- [ ] Search Console verified, sitemap submitted, homepage indexing requested.
+- [ ] Search Console verified, sitemap submitted, homepage indexing requested (required: a site isn't done without it).
 - [ ] Masterlist row updated (Status = Published, GSC columns filled).
 - [ ] License number set if the state requires it.
 - [ ] License number shown if the state requires one (section 3, step 8); otherwise none needed.
