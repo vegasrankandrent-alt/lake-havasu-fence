@@ -165,9 +165,10 @@ GitHub repo `<repo>` (the code) -> Cloudflare Pages builds it on every push to `
        (edit the existing `@` row in place). Leave the www CNAME on pages.dev. Don't use a URL Redirect record: it
        doesn't serve `https://<domain>`.
     3. Wait: GitHub's DNS check passed within about 35 minutes; the HTTPS certificate took up to about 2.5 hours.
-    4. `<repo>-preview` Settings > Pages: tick **Enforce HTTPS**, then re-check that it stays on.
+    4. `<repo>-preview` Settings > Pages: try ticking **Enforce HTTPS**. On Laredo it would not save (red X,
+       twice) and GitHub started re-issuing the certificate; https forwarding worked without it, so don't block on it.
     5. Check `https://<domain>/` and a deep path both land on the same page on www. Also check `http://<domain>`.
-       (Laredo: https confirmed; Enforce HTTPS and http:// not yet confirmed.)
+       (Laredo: https forwarding confirmed; http:// not yet confirmed.)
   - Lake Havasu only (public repo): `A @ -> 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153`
     to the GitHub Pages backup, with repo Settings > Pages: Source = GitHub Actions, custom domain `<domain>`,
     Enforce HTTPS on.
@@ -178,12 +179,20 @@ GitHub repo `<repo>` (the code) -> Cloudflare Pages builds it on every push to `
   request" email reached their inbox (check spam) with every field filled in. Report the result to the owner. If the email doesn't arrive, the site isn't done.
 - **Google Search Console + sitemap: REQUIRED for every site, after every launch** (owner's rule, 2026-12-29), in the owner's Chrome,
   once the live form test passes and before the masterlist:
-  1. Search Console > Add property > **Domain** (`<domain>`). Copy the TXT verification record and add it in
-     Namecheap Advanced DNS (host `@`, type TXT), then press Verify (DNS can take a few minutes).
-  2. Sitemaps > submit `https://www.<domain>/sitemap.xml`; confirm the status shows **Success**.
-  3. URL Inspection > `https://www.<domain>/` > **Request indexing**.
-  4. Fill the masterlist's GSC Status (e.g. "Verified"), Sitemap ("Submitted <date>") and GSC Checked (date).
-  (First done on Laredo 2026-12-29; adjust these steps to match what worked there.)
+  1. Check the live site first: `robots.txt` allows everything and names the sitemap, every sitemap URL returns
+     200, none is noindex, and each canonical matches its URL.
+  2. Search Console (the owner's Chrome is signed in to the account the masterlist calls "our GSC"):
+     property menu > Add property > Add a website > **Domain**, enter the bare domain (`<domain>`).
+  3. Copy the full TXT value. The box cuts it off on screen, so read the field itself.
+  4. Namecheap > Advanced DNS > Add New Record: **TXT Record**, host `@`, value `google-site-verification=...`,
+     TTL Automatic, Save. It sits fine next to the ALIAS `@` record. (If Namecheap has signed out, the owner signs in.)
+  5. Click **Verify**. On Laredo it passed first try, about a minute after saving. If you must leave, use Verify
+     Later: the domain then waits under "Not verified" in the property menu with the same TXT value.
+  6. Sitemaps > submit the full `https://www.<domain>/sitemap.xml`; it should show **Success** with the page count.
+  7. URL Inspection > `https://www.<domain>/` > **Request indexing** (about a minute).
+  8. Masterlist: GSC Status "Verified (our GSC)", Sitemap "Submitted - Success (<N> pages)",
+     GSC Checked = the date (MM/DD/YYYY).
+  (Proven on Laredo, 2026-12-29.)
 - **Last step: update the masterlist** (owner's rule, 2026-12-28), only after the live form test passes.
   Sheet: the masterlist (link in Claude's private project notes; not written here because this repo is public).
   Find the site's **existing row** (match Name / City / State; don't add a duplicate) and fill in what's known:
