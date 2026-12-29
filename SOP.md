@@ -155,10 +155,19 @@ GitHub repo `<repo>` (the code) -> Cloudflare Pages builds it on every push to `
   the signed-in Namecheap account first; if it isn't, ask the owner which account it's in. Namecheap's two
   default parking records (CNAME www -> parkingpage, URL Redirect @) can be **edited in place**:
   - `CNAME www -> <project>.pages.dev`
-  - Bare domain: **still unsolved for new sites.** A Namecheap URL Redirect Record (`@` -> `https://www.<domain>`,
-    301) does **not** work for `https://<domain>` (Laredo, 2026-12-28; `http://` untested). Being tried: serve the
-    bare domain from GitHub Pages like Lake Havasu, using the public `<repo>-preview` repo. Update this line once
-    something is confirmed working; until then, tell the owner the bare `https://` address doesn't load yet.
+  - **Bare domain** (worked for Laredo, 2026-12-29): serve it from the public `<repo>-preview` repo on GitHub Pages.
+    1. At launch, replace everything in `<repo>-preview` with small **forwarder pages**: one per site path plus
+       `404.html`. Each has a canonical link to the www page, a JavaScript `location.replace` that keeps the path,
+       and a meta refresh to www. Add a `CNAME` file holding the bare domain (pushing it sets the custom domain),
+       an empty `.nojekyll`, and an allow-all `robots.txt`. Remove the sitemap and assets.
+       (After this, the github.io preview link no longer shows the site; the pages.dev/www site replaces it.)
+    2. Namecheap Advanced DNS: make the `@` record an **ALIAS Record** with value `vegasrankandrent-alt.github.io`
+       (edit the existing `@` row in place). Leave the www CNAME on pages.dev. Don't use a URL Redirect record: it
+       doesn't serve `https://<domain>`.
+    3. Wait: GitHub's DNS check passed within about 35 minutes; the HTTPS certificate took up to about 2.5 hours.
+    4. `<repo>-preview` Settings > Pages: tick **Enforce HTTPS**, then re-check that it stays on.
+    5. Check `https://<domain>/` and a deep path both land on the same page on www. Also check `http://<domain>`.
+       (Laredo: https confirmed; Enforce HTTPS and http:// not yet confirmed.)
   - Lake Havasu only (public repo): `A @ -> 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153`
     to the GitHub Pages backup, with repo Settings > Pages: Source = GitHub Actions, custom domain `<domain>`,
     Enforce HTTPS on.
