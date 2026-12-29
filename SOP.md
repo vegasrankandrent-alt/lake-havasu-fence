@@ -176,6 +176,14 @@ GitHub repo `<repo>` (the code) -> Cloudflare Pages builds it on every push to `
   send one real quote request (name "TEST - please ignore") and confirm: the thank-you page loads on the live
   domain, the submission shows in the Web3Forms **Submissions** tab, and the owner confirms the "New estimate
   request" email reached their inbox (check spam) with every field filled in. Report the result to the owner. If the email doesn't arrive, the site isn't done.
+- **Google Search Console + sitemap, after every launch** (owner's rule, 2026-12-29), in the owner's Chrome,
+  once the live form test passes and before the masterlist:
+  1. Search Console > Add property > **Domain** (`<domain>`). Copy the TXT verification record and add it in
+     Namecheap Advanced DNS (host `@`, type TXT), then press Verify (DNS can take a few minutes).
+  2. Sitemaps > submit `https://www.<domain>/sitemap.xml`; confirm the status shows **Success**.
+  3. URL Inspection > `https://www.<domain>/` > **Request indexing**.
+  4. Fill the masterlist's GSC Status (e.g. "Verified"), Sitemap ("Submitted <date>") and GSC Checked (date).
+  (First done on Laredo 2026-12-29; adjust these steps to match what worked there.)
 - **Last step: update the masterlist** (owner's rule, 2026-12-28), only after the live form test passes.
   Sheet: the masterlist (link in Claude's private project notes; not written here because this repo is public).
   Find the site's **existing row** (match Name / City / State; don't add a duplicate) and fill in what's known:
@@ -183,8 +191,7 @@ GitHub repo `<repo>` (the code) -> Cloudflare Pages builds it on every push to `
   **Status = "Published"**. Fill GBP, GBP Link, # of Reviews, BL Spreadsheet, GSC Status, Sitemap and
   GSC Checked only with facts you've checked; leave them blank otherwise. Tell the owner what you changed.
 - After DNS is live, fill in `REDIRECT_HOSTS` in the middleware (in the same PR as `FORM_KEY`; pages.dev then
-  redirects to www with the path kept) and submit
-  `https://www.<domain>/sitemap.xml` in Google Search Console.
+  redirects to www with the path kept).
 
 ---
 
@@ -327,7 +334,8 @@ Content rules for new sites:
 - [ ] Phone links dial the right number on a phone.
 - [ ] Quote form visible on every page with an estimate box, and tested end to end (section 5).
 - [ ] After launch: test email sent from the live site and received in the inbox.
-- [ ] Masterlist row updated (Status = Published).
+- [ ] Search Console verified, sitemap submitted, homepage indexing requested.
+- [ ] Masterlist row updated (Status = Published, GSC columns filled).
 - [ ] License number set if the state requires it.
 - [ ] License number shown if the state requires one (section 3, step 8); otherwise none needed.
 - [ ] Every service and city page has a photo, title, meta description and FAQs.
