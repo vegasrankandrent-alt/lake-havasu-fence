@@ -146,31 +146,35 @@ GitHub repo `<repo>` (the code) -> Cloudflare Pages builds it on every push to `
 `https://www.<domain>` via Namecheap DNS. Claude does all three steps below at launch.
 
 - **Cloudflare Pages**: Create project, connect the GitHub repo, production branch `main`,
-  build command `python3 site/build.py --prod`, output directory `site/docs`. Add custom domain `www.<domain>`.
+  build command `python3 site/build.py --prod`, output directory `site/docs`. Add custom domain `www.<domain>`:
+  **Custom domains > My DNS provider > Begin CNAME setup**, then after the DNS step, **Check DNS records**.
+  (Laredo: www went Active with SSL in about 40 minutes.)
 - **DNS (Namecheap): Claude always does this itself at launch**, in the owner's Chrome (owner's rule,
   2026-12-28), starting from the Namecheap dashboard **https://ap.www.namecheap.com/** > Domain List >
   the domain > **Manage > Advanced DNS**. Check that the domain is in
-  the signed-in Namecheap account first; if it isn't, ask the owner which account it's in. Remove the
-  default parking records (CNAME www -> parkingpage, URL Redirect @), then add:
+  the signed-in Namecheap account first; if it isn't, ask the owner which account it's in. Namecheap's two
+  default parking records (CNAME www -> parkingpage, URL Redirect @) can be **edited in place**:
   - `CNAME www -> <project>.pages.dev`
-  - Bare domain: a **URL Redirect Record**, host `@`, to `https://www.<domain>`, type **Permanent (301)**.
-    (Not tested end to end yet: once a domain is pointed, check that both `http://<domain>` and
-    `https://<domain>` land on `https://www.<domain>`, and note the result here.)
+  - Bare domain: **still unsolved for new sites.** A Namecheap URL Redirect Record (`@` -> `https://www.<domain>`,
+    301) does **not** work for `https://<domain>` (Laredo, 2026-12-28; `http://` untested). Being tried: serve the
+    bare domain from GitHub Pages like Lake Havasu, using the public `<repo>-preview` repo. Update this line once
+    something is confirmed working; until then, tell the owner the bare `https://` address doesn't load yet.
   - Lake Havasu only (public repo): `A @ -> 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153`
     to the GitHub Pages backup, with repo Settings > Pages: Source = GitHub Actions, custom domain `<domain>`,
     Enforce HTTPS on.
 - **Always test the email once the live site is up** (owner's rule, 2026-12-28). First confirm the site's
   inbox receives mail (section 5, step 1). Then, on `https://www.<domain>`,
   send one real quote request (name "TEST - please ignore") and confirm: the thank-you page loads on the live
-  domain, and the "New estimate request" email arrives in the site's inbox (check spam) with every field filled in.
-  Report the result to the owner. If the email doesn't arrive, the site isn't done.
+  domain, the submission shows in the Web3Forms **Submissions** tab, and the owner confirms the "New estimate
+  request" email reached their inbox (check spam) with every field filled in. Report the result to the owner. If the email doesn't arrive, the site isn't done.
 - **Last step: update the masterlist** (owner's rule, 2026-12-28), only after the live form test passes.
   Sheet: the masterlist (link in Claude's private project notes; not written here because this repo is public).
   Find the site's **existing row** (match Name / City / State; don't add a duplicate) and fill in what's known:
   Site (`https://www.<domain>`), Phone Number, Email Forms (the inbox the form sends to), Address, and
   **Status = "Published"**. Fill GBP, GBP Link, # of Reviews, BL Spreadsheet, GSC Status, Sitemap and
   GSC Checked only with facts you've checked; leave them blank otherwise. Tell the owner what you changed.
-- After DNS is live, fill in `REDIRECT_HOSTS` in the middleware (via a PR) and submit
+- After DNS is live, fill in `REDIRECT_HOSTS` in the middleware (in the same PR as `FORM_KEY`; pages.dev then
+  redirects to www with the path kept) and submit
   `https://www.<domain>/sitemap.xml` in Google Search Console.
 
 ---
@@ -210,9 +214,14 @@ A call/email box on its own is not acceptable, even on a preview with no NAP yet
    `admin@<domain>`; if not, add one: **always forward `admin@<domain>` to the owner's own inbox** (owner's rule,
    2026-12-28; the address is in Claude's project notes, not written here because this repo is public).
    Then send a plain test email to `admin@<domain>` and confirm it arrives before requesting the key.
-2. Go to **web3forms.com**, enter that inbox address and create an access key. The key arrives by email.
-3. On a branch, set `FORM_KEY = "<the key>"` in `site/content.py` and open a PR.
-   (The key is public by design; it sits in the page HTML.)
+2. **Web3Forms > Linked Emails**: add `admin@<domain>`. The owner clicks the verification email that arrives in
+   their inbox (this also proves the forwarder works).
+3. **Web3Forms > Create New Form**: **change the recipient** to `admin@<domain>` (it defaults to the Lake Havasu
+   address), then copy the access key.
+4. In **one PR**: set `FORM_KEY = "<the key>"` in `site/content.py`, fill `REDIRECT_HOSTS`, and delete
+   `.github/workflows/pages.yml`. (The key is public by design; it sits in the page HTML.)
+5. **Free plan limits:** 2 extra linked emails and 250 submissions a month **across all forms**. Check the
+   count before adding a new site; tell the owner when it's close.
 
 ### Testing the form (required before merging)
 
