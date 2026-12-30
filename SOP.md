@@ -184,8 +184,9 @@ GitHub repo `<repo>` (the code) -> Cloudflare Pages builds it on every push to `
   send one real quote request (name "TEST - please ignore") and confirm: the thank-you page loads on the live
   domain, the submission shows in the Web3Forms **Submissions** tab, and the owner confirms the "New estimate
   request" email reached their inbox (check spam) with every field filled in. Report the result to the owner. If the email doesn't arrive, the site isn't done.
-- **Google Search Console + sitemap: REQUIRED for every site, after every launch** (owner's rule, 2026-12-29), in the owner's Chrome,
-  once the live form test passes and before the masterlist:
+- **Google Search Console + sitemap: REQUIRED for every site, as soon as it goes live** (owner's rule, 2026-12-29),
+  in the owner's Chrome, for **SitePanda sites and GitHub + Cloudflare sites alike**, once the live form test
+  passes and before the masterlist. (SitePanda: use the sitemap URL SitePanda publishes; check it opens first.)
   1. Check the live site first: `robots.txt` allows everything and names the sitemap, every sitemap URL returns
      200, none is noindex, and each canonical matches its URL.
   2. Search Console (the owner's Chrome is signed in to the account the masterlist calls "our GSC"):
