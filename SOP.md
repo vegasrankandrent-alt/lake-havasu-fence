@@ -335,6 +335,21 @@ Content rules for new sites:
 - At least 3 blog posts answering real local questions, each linking to 1–2 service pages.
 - Don't stuff keywords; one clear target phrase per page.
 
+### Clean design check (owner's rule, 2026-12-30)
+
+Do this on every site, whichever builder made it (this template, SitePanda or anything else), **before showing
+the owner a preview link**. A Victorville SitePanda draft showed bullet dots above every menu item and
+dropdown entry; that must never reach the owner again.
+
+- **No stray list bullets** anywhere in the header menu, dropdowns or footer (fix with `list-style: none` on the
+  menu lists, or the builder's equivalent setting).
+- **Menu lined up** with the logo and the phone button (same vertical center, nothing pushed down).
+- **Dropdowns tight and even:** same spacing between every item, no big gaps, no empty rows.
+- **One consistent font** across the menu, buttons and body (no mix of builder default and site font).
+- Check it on **desktop and phone**, with each **dropdown open** and the phone menu open. Take a quick look at
+  the footer too.
+- If anything fails, fix it first, then send the preview.
+
 ---
 
 ## 9. Pre-launch checklist
@@ -350,6 +365,7 @@ Content rules for new sites:
 - [ ] Every service and city page has a photo, title, meta description and FAQs.
 - [ ] Reviews section shows only real reviews (or is hidden); no review schema.
 - [ ] `--prod` build: no STAGING bar, robots allows crawling, sitemap uses the real domain.
+- [ ] Clean design check passed on desktop and phone, dropdowns open: no stray bullets, menu aligned, tight even spacing, one font (section 8).
 - [ ] `www` loads over HTTPS; bare domain and pages.dev forward to `www`.
 - [ ] Sitemap submitted in Google Search Console; Google Business Profile links to the site.
 
