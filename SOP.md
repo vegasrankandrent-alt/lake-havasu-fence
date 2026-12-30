@@ -24,7 +24,7 @@ Sister repos that follow the same pattern: `norwalk-mobile-mechanic-staging`, `h
 Build commands:
 
 ```bash
-python3 site/build.py          # staging build: noindex, robots blocked, yellow STAGING bar
+python3 site/build.py          # staging build: noindex, robots blocked (no visible bar)
 python3 site/build.py --prod   # live build: indexable, sitemap points at PROD_URL
 ```
 
@@ -59,6 +59,13 @@ and **tell the owner the answer upfront**, with the source:
 - **Not required** (so far: TX foundation repair; CO, NC, VA as far as checked): no number needed, go ahead.
 - **Unclear** (so far: MT, NM): say it's unclear and what's missing before going further.
 State findings are kept in Claude's project notes (market-research.md); re-check, rules change.
+
+**Where the site is built depends on the license answer** (owner's rule, 2026-12-30):
+- **Strict license states** (CA, OR, WA and any other state that requires the number in ads): build and publish
+  in **SitePanda**. Claude's part is the Namecheap DNS records for SitePanda, plus the same content rules below.
+- **All other states**: this template, on **GitHub + Cloudflare Pages** (everything below).
+All the content and design rules in this SOP (quote form, footer-only marketing line, no draft bars or "not
+connected" notes, clean design check) apply to **both**.
 
 **Order for a new site (the owner's rule):**
 
@@ -105,13 +112,13 @@ State findings are kept in Claude's project notes (market-research.md); re-check
       How it's set up:
       1. The source repo (`<repo>`) stays **private**.
       2. Set `STAGING_URL` in `build.py` to the github.io preview address (so the 404 page and form redirect point
-         there), then run the **staging** build (`python3 site/build.py`: noindex, robots blocked, STAGING bar,
-         placeholders in). Switch `STAGING_URL` to the pages.dev address when Cloudflare is connected.
+         there), then run the **staging** build (`python3 site/build.py`: noindex, robots blocked,
+         placeholders in; no visible bar). Switch `STAGING_URL` to the pages.dev address when Cloudflare is connected.
       3. **Claude creates the public repo in the owner's Chrome** (the API here only makes private repos): open
          `https://github.com/new?name=<repo>-preview&visibility=public` and press Create. Push only the built
          `site/docs/` output to it. Then, also in Chrome (the API refuses this step): repo **Settings > Pages >
          Deploy from a branch > `main`, `/ (root)` > Save**. GitHub Pages is free on public repos; only built HTML
-         is public, never the source. The STAGING bar on every page says it's a preview, not a live business.
+         is public, never the source. The preview is kept out of Google by noindex, not by a visible banner.
       4. Open the github.io link and check the home page, a service page, a city page and the nav links load
          before sending it. Re-push the preview repo after every change.
       5. Once the NAP is in and Cloudflare is connected, the `pages.dev` link replaces it; archive or delete the
@@ -224,12 +231,18 @@ GitHub repo `<repo>` (the code) -> Cloudflare Pages builds it on every push to `
 project details, submit button) in every estimate box: home page, service pages, city pages and contact page.
 A call/email box on its own is not acceptable, even on a preview with no NAP yet.
 
-- The template's `quote_form()` in `build.py` falls back to a call/email box when `FORM_KEY` is empty.
-  For every new site, change that fallback so **the form still renders without a key**: same fields and button,
-  with a short note under the button ("Online requests open soon. For now, please call.") and the submit
-  pointed at the phone link. Once `FORM_KEY` is set, it posts to Web3Forms as normal.
-- Check the preview: open the home page and the contact page and confirm the form fields are visible before
-  sending the link.
+- **The form is always connected, from the first preview** (owner's rule, 2026-12-30). Never show a dead form,
+  and never show these (the owner rejected them on the Victorville draft):
+  - "Online requests open soon. For now, please call ..." under the button;
+  - a "This form is not connected yet, so nothing was sent. Please call." box after submitting.
+- Until the site has its own inbox and key, set `FORM_KEY` to a **holding Web3Forms form** whose recipient is
+  the owner's own inbox (address in Claude's project notes, not written here because this repo is public).
+  Leads from previews then still reach the owner. Swap in the site's own key at launch ("Turning the form on").
+- The template's `quote_form()` falls back to a call/email box when `FORM_KEY` is empty; with the holding key
+  set, that fallback never shows. Don't add a "not connected" note to the fallback.
+- SitePanda sites: use the builder's form or the Web3Forms embed, connected to the same inbox; same rules.
+- Check the preview: open the home page and the contact page, confirm the form fields are visible, and submit
+  one test to confirm it says thank you (not "not connected") before sending the link.
 
 ### Turning the form on
 
@@ -335,6 +348,15 @@ Content rules for new sites:
 - At least 3 blog posts answering real local questions, each linking to 1–2 service pages.
 - Don't stuff keywords; one clear target phrase per page.
 
+### No draft clutter, marketing line in the footer only (owner's rule, 2026-12-30)
+
+- **No yellow (or any) draft/review/staging bar** in the header or anywhere on the page, on previews too.
+  Previews stay out of Google with `noindex` and a blocking `robots.txt`, which visitors don't see.
+- **No "not connected" / "opening soon" form notes** (section 5).
+- **The marketing/referral disclaimer** ("This is a marketing and referral website, not a contractor ...")
+  goes in the **footer only**: not in the hero, not under buttons, not next to the form.
+- Every page keeps the quote form.
+
 ### Clean design check (owner's rule, 2026-12-30)
 
 Do this on every site, whichever builder made it (this template, SitePanda or anything else), **before showing
@@ -364,7 +386,9 @@ dropdown entry; that must never reach the owner again.
 - [ ] License number shown if the state requires one (section 3, step 8); otherwise none needed.
 - [ ] Every service and city page has a photo, title, meta description and FAQs.
 - [ ] Reviews section shows only real reviews (or is hidden); no review schema.
-- [ ] `--prod` build: no STAGING bar, robots allows crawling, sitemap uses the real domain.
+- [ ] No draft/staging bar, no "not connected"/"opening soon" notes; marketing disclaimer in the footer only (section 8).
+- [ ] Form connected (holding key or the site's own key) and a test submission says thank you.
+- [ ] `--prod` build: robots allows crawling, sitemap uses the real domain.
 - [ ] Clean design check passed on desktop and phone, dropdowns open: no stray bullets, menu aligned, tight even spacing, one font (section 8).
 - [ ] `www` loads over HTTPS; bare domain and pages.dev forward to `www`.
 - [ ] Sitemap submitted in Google Search Console; Google Business Profile links to the site.

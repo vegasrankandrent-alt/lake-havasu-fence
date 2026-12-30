@@ -187,7 +187,7 @@ def page(path, title, meta, body, schemas, og_img="hero", priority="0.8"):
     r = "../" * depth
     canonical = f"{SITE_URL}/{path}"
     robots = "noindex, nofollow" if (STAGING or path == "thank-you/") else "index, follow, max-image-preview:large"
-    banner = '<div class="staging-bar">STAGING SITE: not indexed by search engines</div>' if STAGING else ""
+    banner = ""  # no visible staging bar (owner's rule 2026-12-30); noindex + robots keep previews out of Google
     ld = "\n".join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>' for s in schemas)
     doc = f"""<!DOCTYPE html>
 <html lang="en-US">
