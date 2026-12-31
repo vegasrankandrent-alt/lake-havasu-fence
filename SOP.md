@@ -67,6 +67,13 @@ State findings are kept in Claude's project notes (market-research.md); re-check
 All the content and design rules in this SOP (quote form, footer-only marketing line, no draft bars or "not
 connected" notes, clean design check) apply to **both**.
 
+**Every site that goes live, SitePanda or GitHub + Cloudflare, always gets these two steps right after launch**
+(owner's rule, repeated 2026-12-31; details under "Hosting setup" below). A site isn't done until both pass:
+1. **Live form test:** send one real quote request on the live domain and confirm the thank-you message and
+   the email in the inbox.
+2. **Google Search Console:** verify the domain, submit the sitemap, request indexing of the homepage, and
+   fill in the masterlist's GSC columns.
+
 **Order for a new site (the owner's rule):**
 
 1. **GitHub first.** Build the site and push it to its own private GitHub repo. If there's no NAP yet,
@@ -179,7 +186,7 @@ GitHub repo `<repo>` (the code) -> Cloudflare Pages builds it on every push to `
   - Lake Havasu only (public repo): `A @ -> 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153`
     to the GitHub Pages backup, with repo Settings > Pages: Source = GitHub Actions, custom domain `<domain>`,
     Enforce HTTPS on.
-- **Always test the email once the live site is up** (owner's rule, 2026-12-28). First confirm the site's
+- **Always test the form and email once the live site is up, SitePanda sites included** (owner's rule, 2026-12-28). First confirm the site's
   inbox receives mail (section 5, step 1). Then, on `https://www.<domain>`,
   send one real quote request (name "TEST - please ignore") and confirm: the thank-you page loads on the live
   domain, the submission shows in the Web3Forms **Submissions** tab, and the owner confirms the "New estimate
